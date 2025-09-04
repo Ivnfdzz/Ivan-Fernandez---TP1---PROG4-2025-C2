@@ -1,0 +1,150 @@
+<div class="container mt-4">
+    <div class="row justify-content-center">
+        <div class="col-md-6">
+            <div class="card">
+                <div class="card-body">
+                    <h2 class="card-title text-center mb-4">Crear Cuenta</h2>
+
+                    <form [formGroup]="registerForm" (ngSubmit)="onSubmit()">
+                        <!-- Email -->
+                        <div class="mb-3">
+                            <label for="email" class="form-label">Email</label>
+                            <input type="email" class="form-control" id="email" formControlName="email"
+                                [class.is-invalid]="emailInvalid" placeholder="tu@email.com">
+
+                            @if (emailInvalid) {
+                            <div class="invalid-feedback">
+                                @if (registerForm.get('email')?.hasError('required')) {
+                                El email es requerido
+                                }
+                                @if (registerForm.get('email')?.hasError('email')) {
+                                Ingresa un email válido
+                                }
+                            </div>
+                            }
+                        </div>
+
+                        <!-- Nombre y Apellido en una fila -->
+                        <div class="row">
+                            <div class="col-md-6">
+                                <div class="mb-3">
+                                    <label for="nombre" class="form-label">Nombre</label>
+                                    <input type="text" class="form-control" id="nombre" formControlName="nombre"
+                                        [class.is-invalid]="nombreInvalid" placeholder="Tu nombre">
+
+                                    @if (nombreInvalid) {
+                                    <div class="invalid-feedback">
+                                        @if (registerForm.get('nombre')?.hasError('required')) {
+                                        El nombre es requerido
+                                        }
+                                        @if (registerForm.get('nombre')?.hasError('minlength')) {
+                                        Mínimo 2 caracteres
+                                        }
+                                    </div>
+                                    }
+                                </div>
+                            </div>
+                            <div class="col-md-6">
+                                <div class="mb-3">
+                                    <label for="apellido" class="form-label">Apellido</label>
+                                    <input type="text" class="form-control" id="apellido" formControlName="apellido"
+                                        [class.is-invalid]="apellidoInvalid" placeholder="Tu apellido">
+
+                                    @if (apellidoInvalid) {
+                                    <div class="invalid-feedback">
+                                        @if (registerForm.get('apellido')?.hasError('required')) {
+                                        El apellido es requerido
+                                        }
+                                        @if (registerForm.get('apellido')?.hasError('minlength')) {
+                                        Mínimo 2 caracteres
+                                        }
+                                    </div>
+                                    }
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Edad -->
+                        <div class="mb-3">
+                            <label for="edad" class="form-label">Edad</label>
+                            <input type="number" class="form-control" id="edad" formControlName="edad"
+                                [class.is-invalid]="edadInvalid" placeholder="Tu edad" min="13" max="120">
+
+                            @if (edadInvalid) {
+                            <div class="invalid-feedback">
+                                @if (registerForm.get('edad')?.hasError('required')) {
+                                La edad es requerida
+                                }
+                                @if (registerForm.get('edad')?.hasError('min')) {
+                                Edad mínima: 13 años
+                                }
+                                @if (registerForm.get('edad')?.hasError('max')) {
+                                Edad máxima: 120 años
+                                }
+                            </div>
+                            }
+                        </div>
+
+                        <!-- Password -->
+                        <div class="mb-3">
+                            <label for="password" class="form-label">Contraseña</label>
+                            <input type="password" class="form-control" id="password" formControlName="password"
+                                [class.is-invalid]="passwordInvalid" placeholder="Mínimo 6 caracteres">
+
+                            @if (passwordInvalid) {
+                            <div class="invalid-feedback">
+                                @if (registerForm.get('password')?.hasError('required')) {
+                                La contraseña es requerida
+                                }
+                                @if (registerForm.get('password')?.hasError('minlength')) {
+                                Mínimo 6 caracteres
+                                }
+                            </div>
+                            }
+                        </div>
+
+                        <!-- Confirm Password -->
+                        <div class="mb-3">
+                            <label for="confirmPassword" class="form-label">Confirmar Contraseña</label>
+                            <input type="password" class="form-control" id="confirmPassword"
+                                formControlName="confirmPassword"
+                                [class.is-invalid]="confirmPasswordInvalid || passwordMismatch"
+                                placeholder="Repite tu contraseña">
+
+                            @if (confirmPasswordInvalid) {
+                            <div class="invalid-feedback">
+                                @if (registerForm.get('confirmPassword')?.hasError('required')) {
+                                Confirma tu contraseña
+                                }
+                            </div>
+                            }
+
+                            @if (passwordMismatch) {
+                            <div class="invalid-feedback">
+                                Las contraseñas no coinciden
+                            </div>
+                            }
+                        </div>
+
+                        <!-- Submit Button -->
+                        <div class="d-grid">
+                            <button type="submit" class="btn btn-primary" [disabled]="registerForm.invalid || cargando">
+                                @if (cargando) {
+                                    <span class="spinner-border spinner-border-sm me-2"></span>
+                                    Creando cuenta...
+                                } @else {
+                                    Crear Cuenta
+                                }
+                            </button>
+                        </div>
+                    </form>
+
+                    <!-- Link to Login -->
+                    <div class="text-center mt-3">
+                        <p>¿Ya tienes cuenta? <a routerLink="/login" class="text-primary">Inicia sesión aquí</a></p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>

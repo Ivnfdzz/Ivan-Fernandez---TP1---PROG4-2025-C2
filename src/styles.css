@@ -1,1 +1,141 @@
-/* You can add global styles to this file, and also import other style files */
+/* Bootstrap CSS */
+@import 'bootstrap/dist/css/bootstrap.min.css';
+
+/* Paleta de colores tema oscuro simple */
+:root {
+    --primary-color: #0077ff;
+    --secondary-color: #003e86;
+    --success-color: #10b981;
+    --danger-color: #ef4444;
+    
+    --bg-dark: #0a0a0f;
+    --bg-card: rgba(26, 26, 46, 0.9);
+    --text-primary: #d6e9ff;
+    --text-light: #ffffff;
+    --text-dark: #191919;
+    --text-muted: #a0a0a0;
+    --border-color: rgba(255, 255, 255, 0.1);
+}
+
+/* Global */
+body {
+    font-family: 'Inter', sans-serif;
+    background: var(--bg-dark) url('https://i.gifer.com/2MdY.gif') center/cover fixed;
+    color: var(--text-light);
+    min-height: 100vh;
+}
+
+/* Cards con fondo semi-transparente */
+.card {
+    background: var(--bg-card) !important;
+    border: 1px solid var(--border-color) !important;
+    border-radius: 12px !important;
+    color: var(--text-primary) !important;
+}
+
+.card-title {
+    color: var(--primary-color) !important;
+}
+
+/* Navbar */
+.navbar {
+    background: rgba(26, 26, 46, 0.95) !important;
+    backdrop-filter: blur(10px);
+}
+
+.navbar-brand {
+    color: var(--primary-color) !important;
+    font-weight: bold;
+}
+
+.nav-link {
+    color: var(--text-light) !important;
+}
+
+.nav-link:hover {
+    color: var(--primary-color) !important;
+}
+
+/* Botones */
+.btn-primary {
+    background-color: var(--primary-color);
+}
+
+.btn-primary:hover {
+    background-color: var(--secondary-color);
+}
+
+/* Forms */
+.form-control {
+    background: rgba(255, 255, 255, 0.1) !important;
+    border: 1px solid var(--border-color) !important;
+    color: var(--text-light) !important;
+    border-radius: 8px !important;
+}
+
+.form-control:focus {
+    background: rgba(255, 255, 255, 0.15) !important;
+    border-color: var(--primary-color) !important;
+    color: var(--text-light) !important;
+}
+
+.form-control::placeholder {
+    color: var(--text-muted) !important;
+}
+
+.form-label {
+    color: var(--text-light) !important;
+}
+
+/* Dropdown */
+.dropdown-menu {
+    background: var(--bg-card) !important;
+    border: 1px solid var(--border-color) !important;
+}
+
+.dropdown-item {
+    color: var(--text-light) !important;
+}
+
+.dropdown-item:hover {
+    background: rgba(0, 212, 255, 0.1) !important;
+    color: var(--primary-color) !important;
+}
+
+/* Text colors */
+.text-primary {
+    color: var(--text-primary) !important;
+}
+
+.text-muted {
+    color: var(--text-muted) !important;
+}
+
+/* Validation */
+.invalid-feedback {
+    color: var(--danger-color) !important;
+}
+
+.is-invalid {
+    border-color: var(--danger-color) !important;
+}
+
+/* Personalización de SweetAlert2 para tema oscuro */
+.swal2-popup {
+    background: var(--bg-card) !important;
+    color: var(--text-light) !important;
+    border-radius: 12px !important;
+}
+
+.swal2-title {
+    color: var(--text-light) !important;
+}
+
+.swal2-confirm {
+    background-color: var(--primary-color) !important;
+    border-radius: 8px !important;
+}
+
+.swal2-confirm:hover {
+    background-color: var(--secondary-color) !important;
+}
