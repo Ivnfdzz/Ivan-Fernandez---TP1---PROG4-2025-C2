@@ -27,6 +27,10 @@ export class AuthService {
         });
     }
 
+    get db() {
+        return this.supabase;
+    }
+
     async logIn(email: string, password: string): Promise<boolean> {
         try {
             const respuesta = await this.supabase.auth.signInWithPassword({

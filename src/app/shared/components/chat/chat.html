@@ -1,0 +1,35 @@
+<div class="chat-container" [ngClass]="{'chat-collapsed': !chatAbierto()}">
+    <div class="chat-header" (click)="toggleChat()">
+        <span>Chat en vivo</span>
+        <span class="chat-toggle-icon" [ngClass]="{'chat-toggle-open': chatAbierto()}">▼</span>
+    </div>
+    
+    @if (chatAbierto()) {
+        <div class="chat-mensajes" #chatMensajes>
+            @for (msj of mensajes().slice().reverse(); track $index){
+                <div class="chat-mensaje" [ngClass]="{'chat-mensaje-propio': msj.usuario === userName}">
+                    <small>{{msj.created_at}} - <strong>{{msj.usuario}}</strong></small>
+                    <div>{{msj.mensaje}}</div>
+                </div>
+            }   
+        </div>
+        
+        <div class="chat-input-container">
+            <div class="chat-input-row">
+                <input 
+                    [(ngModel)]="msj" 
+                    placeholder="Escribe tu mensaje..." 
+                    [disabled]="!canSend" 
+                    (keyup.enter)="enviarMensaje()" />
+                <button (click)="enviarMensaje()" [disabled]="!canSend">
+                    Enviar
+                </button>
+            </div>
+            @if (!canSend) {
+                <div class="chat-login-message">
+                    Debes iniciar sesión para enviar mensajes
+                </div>
+            }
+        </div>
+    }
+</div>
