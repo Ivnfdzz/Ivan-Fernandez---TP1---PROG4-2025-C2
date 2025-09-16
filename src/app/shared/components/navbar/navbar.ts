@@ -14,7 +14,7 @@ export class Navbar {
 
   // Getter para verificar si está autenticado
   get estaLogueado() {
-    return this.authService.estaAutenticado;
+    return this.authService.islogged;
   }
 
   // Getter para obtener el usuario actual
@@ -22,8 +22,12 @@ export class Navbar {
     return this.authService.usuarioActual();
   }
 
+  get nombreUsuario() {
+    return this.authService.nombreUsuario();
+  }
+
   // Método para cerrar sesión
-  async cerrarSesion() {
-    await this.authService.cerrarSesion();
+  async logOut() {
+    await this.authService.logout();
   }
 }

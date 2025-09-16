@@ -28,7 +28,7 @@ export class Login {
       
       const { email, password } = this.loginForm.value;
       
-      const exito = await this.authService.iniciarSesion(
+      const exito = await this.authService.logIn(
         email as string, 
         password as string
       );

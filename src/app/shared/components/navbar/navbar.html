@@ -1,7 +1,9 @@
 <nav class="navbar navbar-expand-lg navbar-dark bg-primary">
     <div class="container-fluid">
-        
-        <a class="navbar-brand" routerLink="/">Sala de Juegos</a>
+        <a class="navbar-brand d-flex align-items-center" routerLink="/">
+            <img height="35" width="35" src="icon.png" alt="Logo" class="navbar-logo me-2">
+            <span>Sala de Juegos</span>
+        </a>
 
         <!-- hamburger -->
         <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav" 
@@ -31,11 +33,11 @@
                     <li class="nav-item dropdown">
                         <button class="nav-link dropdown-toggle btn btn-link text-white text-decoration-none border-0" 
                                 type="button" data-bs-toggle="dropdown" aria-expanded="false">
-                            {{ usuario?.user_metadata?.['nombre'] || 'Usuario' }}
+                            {{ nombreUsuario || 'Usuario' }}
                         </button>
                         <ul class="dropdown-menu dropdown-menu-end">
                             <li>
-                                <button class="dropdown-item" type="button" (click)="cerrarSesion()">
+                                <button class="dropdown-item" type="button" (click)="logOut()">
                                     Cerrar Sesión
                                 </button>
                             </li>

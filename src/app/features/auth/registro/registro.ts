@@ -44,7 +44,7 @@ export class Registro {
       
       const { email, password, nombre, apellido, edad } = this.registerForm.value;
       
-      const exito = await this.authService.crearCuenta(
+      const exito = await this.authService.signUp(
         email as string, 
         password as string,
         {
@@ -55,8 +55,7 @@ export class Registro {
       );
 
       if (exito) {
-        // Según Sprint #2: "se debe iniciar sesión con ese usuario"
-        const loginExito = await this.authService.iniciarSesion(
+        const loginExito = await this.authService.logIn(
           email as string,
           password as string
         );
