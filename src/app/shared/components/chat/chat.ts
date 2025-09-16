@@ -33,9 +33,7 @@ export class Chat {
   }
 
   ngOnInit(): void{
-    this.realtime.traerMensajes().then((array) => {
-      this.mensajes.set(array);
-    });
+    this.cargarMensajes();
 
     this.realtime.canal
             .on('postgres_changes',
@@ -62,5 +60,15 @@ export class Chat {
     if (this.msj.trim().length === 0) return;
     this.realtime.crear(this.msj, this.userName);
     this.msj = '';
+  }
+
+  private async cargarMensajes(){
+    try {
+      const array = await this.realtime.traerMensajes();
+      this.mensajes.set(array);
+    } catch (error) {
+      throw new Error('Error al cargar mensajes:' + error);
+    }
+    
   }
 }

@@ -15,10 +15,21 @@ export class AuthService {
 
     constructor() {
         this.supabase = createClient(this.url, this.key);
+        this.initializeAuth();
+    }
+
+    private async initializeAuth() {
+        const { data: { session } } = await this.supabase.auth.getSession();
+        if (session?.user) {
+            this.usuarioActual.set(session.user);
+            await this.setUsername(session.user.id);
+        }
 
         this.supabase.auth.onAuthStateChange(async (event, session) => {
-            const user = session !== null ? session.user : null;
+            
+            const user = session?.user || null;
             this.usuarioActual.set(user);
+            
             if (user) {
                 await this.setUsername(user.id);
             } else {
@@ -29,6 +40,10 @@ export class AuthService {
 
     get db() {
         return this.supabase;
+    }
+
+    get islogged(): boolean {
+        return this.usuarioActual() !== null;
     }
 
     async logIn(email: string, password: string): Promise<boolean> {
@@ -125,10 +140,6 @@ export class AuthService {
             text: 'Has cerrado sesión correctamente',
             confirmButtonColor: '#6C5CE7',
             });
-    }
-
-    get islogged(): boolean {
-        return this.usuarioActual() !== null;
     }
 
     async setUsername(userId: string): Promise<void> {
