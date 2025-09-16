@@ -48,4 +48,16 @@ export class Login {
   get passwordInvalid() {
     return FormValidationUtils.isPasswordInvalid(this.loginForm);
   }
+
+  async fastLogin(){
+    if (!this.cargando) {
+      this.cargando = true;
+
+      this.loginForm.patchValue({
+        email: 'fastuser@gmail.com',
+        password: '123456'
+      });
+      this.cargando = false;
+      }
+  }
 }
