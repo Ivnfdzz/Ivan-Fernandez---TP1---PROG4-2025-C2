@@ -1,0 +1,124 @@
+<div class="ahorcado-intro d-flex align-items-center">
+    <div class="container">
+        <div class="row justify-content-center">
+            <div class="col-lg-8 col-xl-6">
+
+                <!-- Header con estilo -->
+                <div class="title-section text-center">
+                    <h1 class="display-4 fw-bold ">
+                        El Ahorcado
+                    </h1>
+                    <p class="lead">
+                        ¡Pon a prueba tu vocabulario en este clásico juego de palabras!
+                    </p>
+                </div>
+
+                <!-- Instrucciones con efecto glass -->
+                <div class="instruction-card shadow-lg mb-2">
+                    <div class="card-body p-5">
+                        <h3 class="card-title text-center mb-4 text-white">
+                            ¿Cómo se juega?
+                        </h3>
+
+                        <div class="row g-4">
+                            <div class="col-md-6">
+                                <div class="d-flex">
+                                    <div class="flex-shrink-0">
+                                        <div class="step-number">
+                                            <strong>1</strong>
+                                        </div>
+                                    </div>
+                                    <div class="flex-grow-1 ms-3">
+                                        <h6 class="fw-bold text-white">Adivina la palabra</h6>
+                                        <p class="text-light mb-0">
+                                            Se te mostrará una palabra oculta representada por guiones bajos.
+                                        </p>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <div class="col-md-6">
+                                <div class="d-flex">
+                                    <div class="flex-shrink-0">
+                                        <div class="step-number">
+                                            <strong>2</strong>
+                                        </div>
+                                    </div>
+                                    <div class="flex-grow-1 ms-3">
+                                        <h6 class="fw-bold text-white">Selecciona letras</h6>
+                                        <p class="text-light mb-0">
+                                            Haz clic en las letras del teclado virtual para formar la palabra.
+                                        </p>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <div class="col-md-6">
+                                <div class="d-flex">
+                                    <div class="flex-shrink-0">
+                                        <div class="step-number">
+                                            <strong>3</strong>
+                                        </div>
+                                    </div>
+                                    <div class="flex-grow-1 ms-3">
+                                        <h6 class="fw-bold text-white">Cuidado con los errores</h6>
+                                        <p class="text-light mb-0">
+                                            Tienes <strong>6 vidas</strong>. Cada letra incorrecta dibuja una parte del
+                                            ahorcado.
+                                        </p>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <div class="col-md-6">
+                                <div class="d-flex">
+                                    <div class="flex-shrink-0">
+                                        <div class="step-number">
+                                            <strong>4</strong>
+                                        </div>
+                                    </div>
+                                    <div class="flex-grow-1 ms-3">
+                                        <h6 class="fw-bold text-white">Obtén puntos</h6>
+                                        <p class="text-light mb-0">
+                                            Tu puntaje se basa en el tiempo y la cantidad de errores.
+                                        </p>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Sistema de puntuación -->
+                <div class="score-info text-center mb-2 p-4">
+                    <h5 class="fw-bold text-warning mb-3">Sistema de Puntuación</h5>
+                    <div class="row">
+                        <div class="col-md-4 mb-2">
+                            <strong class="text-success">Puntos base:</strong><br>
+                            <span class="text-light">100 puntos</span>
+                        </div>
+                        <div class="col-md-4 mb-2">
+                            <strong class="text-danger">Por error:</strong><br>
+                            <span class="text-light">-10 puntos</span>
+                        </div>
+                        <div class="col-md-4 mb-2">
+                            <strong class="text-info">Por segundo:</strong><br>
+                            <span class="text-light">-0.5 puntos</span>
+                        </div>
+                    </div>
+                    <small class="text-light d-block mt-2">
+                        ¡Mientras más rápido y con menos errores, mayor puntaje!
+                    </small>
+                </div>
+
+
+                <div class="text-center">
+                    <button class="play-button btn btn-lg px-5 py-3 pulse" (click)="jugar()">
+                        ¡Empezar a Jugar!
+                    </button>
+                </div>
+
+            </div>
+        </div>
+    </div>
+</div>

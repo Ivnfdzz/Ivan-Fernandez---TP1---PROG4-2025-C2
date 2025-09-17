@@ -12,21 +12,18 @@ import { CommonModule } from '@angular/common';
 export class Navbar {
   authService = inject(AuthService);
 
-  // Getter para verificar si está autenticado
   get estaLogueado() {
     return this.authService.islogged;
   }
 
-  // Getter para obtener el usuario actual
   get usuario() {
     return this.authService.usuarioActual();
   }
 
   get nombreUsuario() {
-    return this.authService.nombreUsuario();
+    return this.authService.infoUsuario()?.nombre;
   }
 
-  // Método para cerrar sesión
   async logOut() {
     await this.authService.logout();
   }

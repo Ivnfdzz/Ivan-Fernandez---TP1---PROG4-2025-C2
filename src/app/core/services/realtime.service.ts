@@ -1,6 +1,6 @@
 import { inject, Injectable } from '@angular/core';
 import { AuthService } from '../services/auth.service';
-import Mensaje from '../../interfaces/mensaje'
+import Mensaje from '../../models/mensaje'
 
 @Injectable({
     providedIn: 'root'

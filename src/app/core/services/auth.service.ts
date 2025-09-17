@@ -1,5 +1,6 @@
 import { Injectable, signal, WritableSignal } from '@angular/core';
 import { createClient, Session, SupabaseClient, User } from '@supabase/supabase-js';
+import { Usuario } from '../../models/usuario';
 import Swal from 'sweetalert2';
 
 @Injectable({
@@ -11,7 +12,7 @@ export class AuthService {
     private supabase: SupabaseClient;
 
     public usuarioActual: WritableSignal<User | null> = signal<User | null>(null);
-    public nombreUsuario: WritableSignal<string | null> = signal<string | null>(null);
+    public infoUsuario: WritableSignal<Usuario | null> = signal<Usuario | null>(null);
 
     constructor() {
         this.supabase = createClient(this.url, this.key);
@@ -22,7 +23,7 @@ export class AuthService {
         const { data: { session } } = await this.supabase.auth.getSession();
         if (session?.user) {
             this.usuarioActual.set(session.user);
-            await this.setUsername(session.user.id);
+            await this.setUserInfo(session.user.id);
         }
 
         this.supabase.auth.onAuthStateChange(async (event, session) => {
@@ -31,9 +32,9 @@ export class AuthService {
             this.usuarioActual.set(user);
             
             if (user) {
-                await this.setUsername(user.id);
+                await this.setUserInfo(user.id);
             } else {
-                this.nombreUsuario.set(null);
+                this.infoUsuario.set(null);
             }
         });
     }
@@ -66,7 +67,7 @@ export class AuthService {
         }
 
         if (!respuesta.error && respuesta.data.user) {
-            await this.setUsername(respuesta.data.user.id);
+            await this.setUserInfo(respuesta.data.user.id);
         }
 
         await Swal.fire({
@@ -75,8 +76,7 @@ export class AuthService {
             text: 'Has iniciado sesión correctamente',
             confirmButtonColor: '#6C5CE7',
         });
-
-        console.log('Login exitoso:', respuesta.data);
+        
         return true;
         } catch (error) {
         console.error('Error inesperado:', error);
@@ -142,17 +142,17 @@ export class AuthService {
             });
     }
 
-    async setUsername(userId: string): Promise<void> {
+    async setUserInfo(userId: string): Promise<void> {
         const { data, error } = await this.supabase
             .from('usuarios')
-            .select('nombre')
+            .select('*')
             .eq('auth_id', userId)
             .single();
 
         if (!error && data) {
-            this.nombreUsuario.set(data.nombre);
+            this.infoUsuario.set(data);
         } else {
-            this.nombreUsuario.set(null);
+            this.infoUsuario.set(data);
         }
     }
 }

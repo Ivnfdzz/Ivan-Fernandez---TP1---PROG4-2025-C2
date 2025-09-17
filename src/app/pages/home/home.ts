@@ -1,4 +1,5 @@
-import { Component } from '@angular/core';
+import { Component, inject } from '@angular/core';
+import { Router } from '@angular/router';
 import { Chat } from "../../shared/components/chat/chat";
 
 @Component({
@@ -8,5 +9,9 @@ import { Chat } from "../../shared/components/chat/chat";
   styleUrl: './home.css'
 })
 export class Home {
+  private router = inject(Router);
 
+    ahorcado(): void {
+    this.router.navigate(['/ahorcado']);
+  }
 }

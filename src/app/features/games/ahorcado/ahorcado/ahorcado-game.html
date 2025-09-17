@@ -1,0 +1,162 @@
+<div class="ahorcado-game-container">
+    <div class="container">
+
+        <!-- Título del juego con efecto -->
+        <div class="row justify-content-center mb-4">
+            <div class="col-12 text-center">
+                <h1 class="game-title display-5 fw-bold mb-3">El Ahorcado</h1>
+                <button class="back-button btn btn-sm px-4 py-2" (click)="volverAlMenu()">
+                    Volver al Menú
+                </button>
+            </div>
+        </div>
+
+        <!-- Área principal del juego -->
+        <div class="row justify-content-center">
+            <div class="col-lg-10">
+                <div class="row">
+
+                    <!-- Columna izquierda: Imagen del ahorcado -->
+                    <div class="col-md-6 mb-4">
+                        <div class="game-card h-100">
+                            <div class="card-body text-center d-flex flex-column justify-content-center">
+                                <h5 class="card-title text-primary mb-4">El Ahorcado</h5>
+
+                                <!-- Imagen del ahorcado con efectos -->
+                                <div class="ahorcado-container mb-4">
+                                    <img [src]="getHangmanImage()" [alt]="getHangmanAlt()"
+                                        class="ahorcado-image img-fluid" style="max-height: 300px; width: auto;">
+                                </div>
+
+                                <!-- Contador de vidas con colores dinámicos -->
+                                <div class="text-center">
+                                    <span class="lives-badge" [class.bg-success]="gameState().intentosRestantes > 3"
+                                        [class.bg-warning]="gameState().intentosRestantes <= 3 && gameState().intentosRestantes > 1"
+                                        [class.bg-danger]="gameState().intentosRestantes <= 1"
+                                        [class.pulse]="gameState().intentosRestantes <= 1">
+                                        {{gameState().intentosRestantes}} vidas restantes
+                                    </span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Columna derecha: Palabra y teclado -->
+                    <div class="col-md-6">
+
+                        <!-- Palabra a adivinar con efectos -->
+                        <div class="game-card mb-4">
+                            <div class="card-body text-center">
+                                <h5 class="card-title text-primary mt-3">Palabra a adivinar</h5>
+
+                                <div class="palabra-container">
+                                    <div class="d-flex flex-wrap justify-content-center gap-3 ">
+                                        @for (letra of gameState().palabraMostrar; track $index) {
+                                        <div class="letra-box" [class.pulse]="letra !== '_'">
+                                            <span class="letra-text">{{letra}}</span>
+                                        </div>
+                                        }
+                                    </div>
+                                </div>
+
+                                <!-- Timer con estilo -->
+                                <div class="text-center pb-3">
+                                    <span class="time-badge">
+                                        {{formatTime(gameState().tiempoTranscurrido)}}
+                                    </span>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Teclado virtual con efectos -->
+                        <div class="game-card">
+                            <div class="card-body">
+                                <h5 class="card-title text-primary text-center p-3">Teclado Virtual</h5>
+
+                                <div class="teclado-grid mb-4">
+                                    @for (letra of alphabet; track letra) {
+                                    <button type="button" class="teclado-btn" [class]="'btn ' + getLetterClass(letra)"
+                                        [disabled]="isLetterDisabled(letra)"
+                                        [class.shake]="gameState().letrasIncorrectas.includes(letra)"
+                                        (click)="onLetterClick(letra)">
+                                        {{letra}}
+                                    </button>
+                                    }
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                </div>
+            </div>
+        </div>
+
+        <!-- Modal de resultado mejorado -->
+        @if (gameState().gameStatus !== 'playing') {
+        <div class="modal show d-block" tabindex="-1" style="background-color: rgba(0,0,0,0.8);">
+            <div class="modal-dialog modal-dialog-centered">
+                <div class="modal-content">
+                    <div class="modal-body text-center p-5">
+
+                        @if (gameState().gameStatus === 'won') {
+                        <!-- Victoria con animación -->
+                        <div class="result-icon text-success pulse">
+                            🏆
+                        </div>
+                        <h2 class="result-title text-success">¡Felicitaciones!</h2>
+                        <p class="lead mb-3">¡Adivinaste la palabra!</p>
+
+                        } @else {
+                        <!-- Derrota con efectos -->
+                        <div class="result-icon text-danger shake">
+                            💀
+                        </div>
+                        <h2 class="result-title text-danger">Game Over</h2>
+                        <p class="lead mb-3">La palabra era:</p>
+                        }
+
+                        <!-- Palabra revelada con estilo -->
+                        <div class="word-display">
+                            <h6 class="mb-2 text-primary">
+                                @if (gameState().gameStatus === 'won') {
+                                } @else {
+                                La palabra era:
+                                }
+                            </h6>
+                            <h4 class="fw-bold text-white">{{gameState().palabraAdivinar.join('')}}</h4>
+                        </div>
+
+                        <!-- Estadísticas de la partida -->
+                        <div class="row mb-4">
+                            <div class="col-md-6 mb-3">
+                                <div class="time-badge d-inline-block px-4 py-3">
+                                    <h6 class="mb-1">Tiempo</h6>
+                                    <span class="h5">{{formatTime(gameState().tiempoTranscurrido)}}</span>
+                                </div>
+                            </div>
+                            <div class="col-md-6 mb-3">
+                                <div class="lives-badge bg-info d-inline-block px-4 py-3">
+                                    <h6 class="mb-1">Puntuación</h6>
+                                    <span class="h5">{{gameState().score || 0}}</span>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Botones de acción con efectos -->
+                        <div class="action-buttons d-flex gap-3 justify-content-center flex-wrap">
+                            <button class="btn btn-primary btn-lg px-4" (click)="volverAJugar()">
+                                Jugar de nuevo
+                            </button>
+                            <button class="btn btn-outline-light btn-lg px-4" (click)="volverAlMenu()">
+                                Menú principal
+                            </button>
+                        </div>
+
+                    </div>
+                </div>
+            </div>
+        </div>
+        }
+
+    </div>
+</div>

@@ -1,6 +1,6 @@
 import { CommonModule } from '@angular/common';
 import { Component, inject, signal } from '@angular/core';
-import Mensaje from '../../../interfaces/mensaje';
+import Mensaje from '../../../models/mensaje';
 import { RealtimeService } from '../../../core/services/realtime.service'
 import { AuthService } from '../../../core/services/auth.service';
 import { Router } from '@angular/router';
@@ -21,7 +21,7 @@ export class Chat {
   chatAbierto = signal<boolean>(false);
 
   get userName(){
-    return this.auth.nombreUsuario() ?? '';
+    return this.auth.infoUsuario()?.nombre ?? '';
   }
 
   get canSend(){
