@@ -6,7 +6,7 @@ import { Chat } from "../../shared/components/chat/chat";
   selector: 'app-home',
   imports: [Chat],
   templateUrl: './home.html',
-  styleUrl: './home.css'
+  styleUrls: ['./home.css']
 })
 export class Home {
   private router = inject(Router);

@@ -1,6 +1,7 @@
 import { Component, inject, effect } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { Router } from '@angular/router';
+import { SupabaseService } from '../../../../core/services/supabase';
 import { AuthService } from '../../../../core/services/auth.service';
 import { AhorcadoGameService } from '../services/ahorcado.service';
 import { ALPHABET, BUTTON_CLASSES } from '../constants/ahorcado.constants';
@@ -14,6 +15,7 @@ import { ALPHABET, BUTTON_CLASSES } from '../constants/ahorcado.constants';
 export class AhorcadoGame {
   
   private router = inject(Router);
+  private supabaseService = inject(SupabaseService);
   private authService = inject(AuthService);
   private gameService = inject(AhorcadoGameService);
 
@@ -83,7 +85,7 @@ export class AhorcadoGame {
     };
 
     try {
-      const { data, error } = await this.authService.db
+      const { data, error } = await this.supabaseService.sb
         .from('ahorcado_score')
         .insert(scoreData)
 

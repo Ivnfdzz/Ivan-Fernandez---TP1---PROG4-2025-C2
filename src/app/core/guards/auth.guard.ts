@@ -6,10 +6,5 @@ export const authGuard = () => {
     const authService = inject(AuthService);
     const router = inject(Router);
 
-    if (authService.islogged) {
-        return true;
-    }
-
-    router.navigate(['/login']);
-    return false;
+    return authService.usuarioActual() ? true : router.parseUrl('/login');
 };

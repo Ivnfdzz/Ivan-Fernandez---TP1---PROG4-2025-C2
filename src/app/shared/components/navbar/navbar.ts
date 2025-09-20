@@ -13,7 +13,7 @@ export class Navbar {
   authService = inject(AuthService);
 
   get estaLogueado() {
-    return this.authService.islogged;
+    return this.authService.usuarioActual() !== null;
   }
 
   get usuario() {

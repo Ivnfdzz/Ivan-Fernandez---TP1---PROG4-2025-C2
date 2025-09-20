@@ -1,5 +1,5 @@
 import { Injectable, signal, inject } from '@angular/core';
-import { AuthService } from '../../../../core/services/auth.service';
+import { SupabaseService } from '../../../../core/services/supabase';
 import { AhorcadoGameState, AhorcadoScore, AhorcadoStats } from '../models/ahorcado.interface';
 import { AHORCADO_CONFIG, PALABRAS_JUEGO } from '../constants/ahorcado.constants';
 
@@ -8,7 +8,7 @@ import { AHORCADO_CONFIG, PALABRAS_JUEGO } from '../constants/ahorcado.constants
 })
 export class AhorcadoGameService {
   
-  private auth = inject(AuthService);
+  private supabaseService = inject(SupabaseService);
   
   gameState = signal<AhorcadoGameState>(this.getInitialState());
 
@@ -135,7 +135,7 @@ async guardarScore(userId: string): Promise<boolean> {
 
   try {
     
-    const { data, error } = await this.auth.db
+    const { data, error } = await this.supabaseService.sb
       .from('ahorcado_score')
       .insert([scoreData])
       .select();
@@ -154,7 +154,7 @@ async guardarScore(userId: string): Promise<boolean> {
 
   async obtenerMejoresScores(limit = 10) {
     try {
-      const { data, error } = await this.auth.db
+      const { data, error } = await this.supabaseService.sb
         .from('ahorcado_score')
         .select(`
           *,
@@ -174,7 +174,7 @@ async guardarScore(userId: string): Promise<boolean> {
 
   async obtenerEstadisticasUsuario(userId: string): Promise<AhorcadoStats | null> {
     try {
-      const { data, error } = await this.auth.db
+      const { data, error } = await this.supabaseService.sb
         .from('ahorcado_score')
         .select('*')
         .eq('user_id', userId);
