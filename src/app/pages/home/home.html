@@ -1,42 +1,35 @@
-<div class="container mt-4">
-    <div class="row">
-        <div class="col-12 text-center">
-            <h1 class="display-4 text-primary">Bienvenido a Playroom</h1>
-        </div>
+<div class="container py-5 d-flex flex-column align-items-center justify-content-center" style="min-height: 90vh;">
+    <div class="title-section text-center mb-4">
+        <h1 class="display-3 fw-bold mb-2"
+            style="color: var(--primary-color); text-shadow: 2px 2px 8px rgba(0,0,0,0.2);">
+            Bienvenido a Playroom
+        </h1>
+        <p class="lead" style="color: var(--text-primary);">
+            Elije entre nuestra selección de juegos
+        </p>
     </div>
 
-    <div class="row mt-5">
-        <div class="col-md-4 mb-3">
-            <div class="card">
-                <div class="card-body text-center">
-                    <h5 class="card-title">Juegos Clásicos</h5>
-                    <p class="card-text">Descubre nuestros juegos más populares</p>
-                    <button class="btn btn-outline-primary btn-lg px-5 py-3 me-3" (click)="ahorcado()">
-                        Jugar Ahora
-                    </button>
-                </div>
-            </div>
+    <div class="row justify-content-center g-4 mb-5" style="width: 100%; max-width: 600px;">
+        <div class="col-12 col-md-6">
+            <a routerLink="/ahorcado" class="btn play-button w-100 py-3 fs-5 shadow-lg">
+                El Ahorcado
+            </a>
         </div>
-
-        <div class="col-md-4 mb-3">
-            <div class="card">
-                <div class="card-body text-center">
-                    <h5 class="card-title">Juegos originales</h5>
-                    <p class="card-text">texto</p>
-                    <button class="btn btn-primary">Mis Juegos</button>
-                </div>
-            </div>
+        <div class="col-12 col-md-6">
+            <a routerLink="/mayor-menor" class="btn play-button w-100 py-3 fs-5 shadow-lg">
+                ¿Mayor o menor?
+            </a>
         </div>
-
-        <div class="col-md-4 mb-3">
-            <div class="card">
-                <div class="card-body text-center">
-                    <h5 class="card-title">Ranking</h5>
-                    <p class="card-text">Ve los mejores puntajes</p>
-                    <button class="btn btn-primary">Ver Ranking</button>
-                </div>
-            </div>
+        <div class="col-12 col-md-6">
+            <a routerLink="/preguntados" class="btn play-button w-100 py-3 fs-5 shadow-lg">
+                Preguntados
+            </a>
         </div>
-        <app-chat></app-chat>
+        <div class="col-12 col-md-6">
+            <a routerLink="/juego4" class="btn play-button w-100 py-3 fs-5 shadow-lg">
+                Juego 4
+            </a>
+        </div>
     </div>
+    <app-chat></app-chat>
 </div>
