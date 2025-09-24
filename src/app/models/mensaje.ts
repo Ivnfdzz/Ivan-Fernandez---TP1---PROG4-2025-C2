@@ -1,5 +1,6 @@
 export default interface Mensaje {
-    usuario: string,
-    created_at: any;
-    mensaje: string
+    user_id: string,
+    created_at?: any;
+    mensaje: string,
+    usuarios?: any;
 }
