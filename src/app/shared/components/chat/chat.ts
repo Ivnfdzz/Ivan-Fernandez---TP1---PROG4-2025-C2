@@ -10,7 +10,7 @@ import { FormsModule } from '@angular/forms';
   selector: 'app-chat',
   imports: [FormsModule, CommonModule],
   templateUrl: './chat.html',
-  styleUrl: './chat.css'
+  styleUrl: './chat.css',
 })
 export class Chat {
   msj = '';
@@ -19,6 +19,10 @@ export class Chat {
   realtime = inject(RealtimeService);
   mensajes = signal<Mensaje[]>([]);
   chatAbierto = signal<boolean>(false);
+
+  get userId() {
+    return this.authService.infoUsuario()?.id ?? 0;
+  }
 
   get userName() {
     return this.authService.infoUsuario()?.nombre ?? '';
@@ -29,29 +33,30 @@ export class Chat {
   }
 
   toggleChat() {
-    this.chatAbierto.update(abierto => !abierto);
+    this.chatAbierto.update((abierto) => !abierto);
   }
 
   ngOnInit(): void {
+    this.realtime.createChannel();  
+
     this.cargarMensajes();
 
     const canal = this.realtime.getChannel();
     if (!canal) return;
 
-    canal.on(
-      'postgres_changes',
-      {
-        event: '*',
-        schema: 'public',
-        table: 'chat'
-      },
-      (payload: { new: Mensaje }) => {
-        this.mensajes.update((valorAnterior) => {
-          valorAnterior.push(payload.new as Mensaje);
-          return valorAnterior.slice();
-        });
-      }
-    ).subscribe();
+    canal
+      .on(
+        'postgres_changes',
+        {
+          event: '*',
+          schema: 'public',
+          table: 'chat',
+        },
+        (payload: { new: Mensaje }) => {
+          this.cargarMensajes();
+        }
+      )
+      .subscribe();
   }
 
   enviarMensaje() {
@@ -60,7 +65,14 @@ export class Chat {
       return;
     }
     if (this.msj.trim().length === 0) return;
-    this.realtime.crear(this.msj, this.userName);
+
+    const authId = this.authService.usuarioActual()?.id;
+    if (!authId) {
+      this.router.navigate(['/login']);
+      return;
+    }
+    this.realtime.crear(this.msj, authId);
+    
     this.msj = '';
   }
 

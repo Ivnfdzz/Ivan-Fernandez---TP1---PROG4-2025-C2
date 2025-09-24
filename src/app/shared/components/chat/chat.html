@@ -7,8 +7,8 @@
     @if (chatAbierto()) {
         <div class="chat-mensajes" #chatMensajes>
             @for (msj of mensajes().slice().reverse(); track $index){
-                <div class="chat-mensaje" [ngClass]="{'chat-mensaje-propio': msj.usuario === userName}">
-                    <small>{{msj.created_at}} - <strong>{{msj.usuario}}</strong></small>
+                <div class="chat-mensaje" [ngClass]="{'chat-mensaje-propio': msj.user_id === userId}">
+                    <small>{{msj.created_at}} - <strong>{{msj.usuarios.nombre}}</strong></small>
                     <div>{{msj.mensaje}}</div>
                 </div>
             }   
