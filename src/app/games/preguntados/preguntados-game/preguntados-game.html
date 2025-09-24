@@ -1,0 +1,50 @@
+<div class="preguntados-game-container">
+    <div class="container">
+        <!-- Título y menú -->
+        <div class="row justify-content-center mb-4">
+            <div class="col-12 text-center">
+                <h1 class="game-title display-5 fw-bold mb-3">Preguntados</h1>
+                <button class="back-button btn btn-sm px-4 py-2" routerLink="/home">
+                    Volver al Menú
+                </button>
+            </div>
+        </div>
+
+        <!-- Juego principal -->
+        @if (!juegoFinalizado()) {
+        <div class="row justify-content-center">
+            <div class="col-lg-8">
+                <div class="game-card p-4">
+                    <div class="d-flex align-items-center mb-4">
+                        <img [src]="categoriaImagen" alt="Categoría" class="categoria-img me-3" />
+                        <h4 class="mb-0 text-primary flex-grow-1 text-start">{{categoriaNombre}}</h4>
+                        <span class="ms-auto badge bg-primary fs-6">
+                            Pregunta {{preguntaActualIdx() + 1}} / {{preguntas().length}}
+                        </span>
+                    </div>
+                    <hr />
+                    @if (preguntas().length > 0) {
+                    <div class="pregunta-text fs-4 mb-4 text-center">
+                        {{preguntas()[preguntaActualIdx()].question}}
+                    </div>
+                    <div class="row g-3 mb-4">
+                        @for (opcion of preguntas()[preguntaActualIdx()].all_answers; track opcion) {
+                        <div class="col-12 col-md-6">
+                            <button class="opcion-btn btn btn-outline-light w-100 py-3" (click)="manejarRespuesta(opcion)">
+                                {{opcion}}
+                            </button>
+                        </div>
+                        }
+                    </div>
+                    }
+                    <div class="mt-3 d-flex justify-content-center gap-4">
+                        <span class="score-badge">Puntaje: <b>{{puntaje()}}</b></span>
+                        <span class="score-badge aciertos">Aciertos: <b>{{aciertos()}}</b></span>
+                        <span class="score-badge errores">Errores: <b>{{errores()}}</b></span>
+                    </div>
+                </div>
+            </div>
+        </div>
+        }
+    </div>
+</div>

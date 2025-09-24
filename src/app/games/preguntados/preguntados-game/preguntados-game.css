@@ -1,0 +1,100 @@
+.preguntados-game-container {
+  min-height: 100vh;
+  padding: 2rem 0;
+}
+
+.game-title {
+  color: var(--primary-color);
+  font-weight: 800;
+  text-shadow: 2px 2px 4px rgba(0,0,0,0.3);
+}
+
+.game-card {
+  background: var(--bg-card) !important;
+  border: 1px solid var(--border-color) !important;
+  border-radius: 12px !important;
+  transition: all 0.3s ease;
+  box-shadow: 0 8px 25px rgba(0,0,0,0.08);
+  padding: 2rem 1.5rem;
+}
+
+.game-card:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 8px 25px rgba(0,0,0,0.2);
+}
+
+.categoria-img {
+  width: 60px;
+  height: 60px;
+  object-fit: contain;
+  border-radius: 12px;
+  background: #fff;
+  box-shadow: 0 2px 8px rgba(0,0,0,0.08);
+  border: 2px solid var(--primary-color);
+}
+
+.pregunta-text {
+  font-weight: 600;
+  color: var(--text-primary);
+  text-shadow: 1px 1px 2px #0002;
+  background: rgba(255,255,255,0.04);
+  border-radius: 10px;
+  padding: 1.2rem 1rem;
+  margin-bottom: 1.5rem;
+}
+
+.opcion-btn {
+  font-size: 1.1rem;
+  border-radius: 10px;
+  font-weight: 500;
+  transition: all 0.2s;
+  border: 2px solid var(--primary-color);
+  background: rgba(255,255,255,0.03);
+  color: var(--text-primary);
+  box-shadow: 0 2px 8px rgba(0,0,0,0.04);
+}
+
+.opcion-btn:hover,
+.opcion-btn:focus {
+  background: var(--primary-color);
+  color: #fff;
+  transform: scale(1.03);
+  border-color: var(--secondary-color);
+}
+
+.score-badge {
+  background: rgba(30, 144, 255, 0.15);
+  color: #1e90ff;
+  font-weight: 600;
+  border-radius: 12px;
+  padding: 0.3rem 1.1rem;
+  font-size: 1.1rem;
+  box-shadow: 0 2px 8px rgba(0,0,0,0.08);
+  border: 1px solid #1e90ff33;
+}
+
+.score-badge.aciertos {
+  background: rgba(40, 200, 120, 0.15);
+  color: #28c878;
+  border: 1px solid #28c87833;
+}
+
+.score-badge.errores {
+  background: rgba(255, 77, 77, 0.15);
+  color: #ff4d4d;
+  border: 1px solid #ff4d4d33;
+}
+
+@media (max-width: 768px) {
+  .game-card {
+    padding: 1.2rem 0.5rem;
+  }
+  .pregunta-text {
+    font-size: 1.1rem;
+    padding: 0.8rem 0.5rem;
+  }
+  .categoria-img {
+    width: 40px;
+    height: 40px;
+  }
+}
