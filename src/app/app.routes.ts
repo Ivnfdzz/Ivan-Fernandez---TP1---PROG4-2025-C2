@@ -9,10 +9,10 @@ export const routes: Routes = [
     { path: 'registro', loadComponent: () => import('./pages/registro/registro').then(m => m.Registro) },
     
     // Rutas protegidas
-    { path: 'ahorcado', loadComponent: () => import('./pages/ahorcado-page/ahorcado-page').then(m => m.Ahorcado), canActivate: [authGuard] },
-    { path: 'ahorcado/play', loadComponent: () => import('./features/games/ahorcado/ahorcado/ahorcado-game').then(m => m.AhorcadoGame), canActivate: [authGuard] },
-    //{ path: 'mayor-menor', loadComponent: () => import('./features/juegos/mayor-menor/mayor-menor').then(m => m.MayorMenor), canActivate: [authGuard] },
-    //{ path: 'chat', loadComponent: () => import('./features/chat/chat').then(m => m.Chat), canActivate: [authGuard] },
-    
-    { path: '**', redirectTo: '/home' }
+    { path: 'ahorcado', loadComponent: () => import('./pages/ahorcado-page/ahorcado-page').then(m => m.AhorcadoPage) },
+    { path: 'ahorcado/play', loadComponent: () => import('./games/ahorcado/ahorcado-game/ahorcado-game').then(m => m.AhorcadoGame), canActivate: [authGuard] },
+    { path: 'mayor-menor', loadComponent: () => import('./pages/mayor-menor-page/mayor-menor-page').then(m => m.MayorMenorPage) },
+    { path: 'mayor-menor/play', loadComponent: () => import('./games/mayor-menor/mayor-menor-game/mayor-menor-game').then(m => m.MayorMenorGame), canActivate: [authGuard] },
+    { path: 'preguntados', loadComponent: () => import('./pages/preguntados-page/preguntados-page').then(m => m.PreguntadosPage) },
+    { path: 'preguntados/play', loadComponent: () => import('./games/preguntados/preguntados-game/preguntados-game').then(m => m.PreguntadosGame), canActivate: [authGuard] },
 ];
