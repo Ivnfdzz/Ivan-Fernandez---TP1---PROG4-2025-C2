@@ -1,79 +1,30 @@
 import { Injectable, signal, WritableSignal, inject } from '@angular/core';
 import { SupabaseService } from './supabase';
-import { RealtimeService } from './realtime.service';
 import { User } from '@supabase/supabase-js';
 import { Usuario } from '../../models/usuario';
-import Swal from 'sweetalert2';
+import { AlertService } from './alert.service';
 
 @Injectable({
     providedIn: 'root',
 })
 export class AuthService {
     private supabaseService = inject(SupabaseService);
-    private realtimeService = inject(RealtimeService);
+    private alertService = inject(AlertService);
 
-  // Signals reactivos
     public usuarioActual: WritableSignal<User | null> = signal<User | null>(null);
     public infoUsuario: WritableSignal<Usuario | null> = signal<Usuario | null>(null);
 
-    private authListener: any = null;
-
     constructor() {
         this.initSession();
-        this.listenAuthChanges();
-
-        document.addEventListener('visibilitychange', async () => {
-            if (document.visibilityState === 'visible') {
-                await this.handleTabVisibility();
-            }
-        });
-    }
-
-    private async handleTabVisibility() {
-        this.realtimeService.removeChannel();
-        const { data: { session } } = await this.supabaseService.sb.auth.getSession();
-        if (session?.access_token) {
-            this.supabaseService.updateRealtimeAuth(session.access_token);
-            this.realtimeService.createChannel();
-        }
     }
 
     private async initSession() {
-        const { data: { session } } = await this.supabaseService.sb.auth.getSession();
-        const user = session?.user || null;
-        this.usuarioActual.set(user);
+        await this.supabaseService.sb.auth.getSession();
 
-        // ACTUALIZA JWT EN REALTIME
-        if (session?.access_token) {
-            this.supabaseService.updateRealtimeAuth(session.access_token);
-            this.realtimeService.createChannel();
-        } else {
-            this.realtimeService.removeChannel();
-        }
-
-        if (user) await this.setUserInfo(user.id);
-        else this.infoUsuario.set(null);
-    }
-
-    private listenAuthChanges() {
-        if (this.authListener) return;
-        this.authListener = this.supabaseService.sb.auth.onAuthStateChange(
-            async (_event, session) => {
-                const user = session?.user || null;
-                this.usuarioActual.set(user);
-
-            // ACTUALIZA JWT EN REALTIME
-            if (session?.access_token) {
-                this.supabaseService.updateRealtimeAuth(session.access_token);
-                this.realtimeService.createChannel();
-            } else {
-                this.realtimeService.removeChannel();
-            }
-
-            if (user) await this.setUserInfo(user.id);
-            else this.infoUsuario.set(null);
-            }
-        );
+        this.supabaseService.sb.auth.onAuthStateChange((event, session) => {
+            this.usuarioActual.set(session?.user ?? null);
+            if (session?.user)this.setUserInfo(session?.user?.id);
+        });
     }
 
     // Limpia signals y cierra sesión
@@ -81,8 +32,7 @@ export class AuthService {
         await this.supabaseService.sb.auth.signOut();
         this.usuarioActual.set(null);
         this.infoUsuario.set(null);
-        this.realtimeService.removeChannel();
-        await Swal.fire({
+        await this.alertService.show({
             title: 'Sesión cerrada',
             icon: 'info',
             text: 'Has cerrado sesión correctamente',
@@ -97,9 +47,10 @@ export class AuthService {
                 email,
                 password,
             });
+            
 
             if (respuesta.error) {
-                await Swal.fire({
+                await this.alertService.show({
                 title: 'Error al iniciar sesión',
                 icon: 'error',
                 text: 'Verifica tus credenciales e intenta nuevamente',
@@ -111,9 +62,12 @@ export class AuthService {
 
             const user = respuesta.data.user;
             this.usuarioActual.set(user);
-            if (user) await this.setUserInfo(user.id);
+            
+            if (user) {
+                await this.setUserInfo(user.id);
+            }
 
-            await Swal.fire({
+            await this.alertService.show({
                 title: '¡Bienvenido!',
                 icon: 'success',
                 text: 'Has iniciado sesión correctamente',
@@ -139,7 +93,7 @@ export class AuthService {
             if (error.message.includes('User already registered')) {
                 msj = 'Ya existe una cuenta con este email';
             }
-            await Swal.fire({
+            await this.alertService.show({
                 title: 'Error al crear cuenta',
                 icon: 'error',
                 text: msj,
@@ -163,7 +117,7 @@ export class AuthService {
         ]);
         if (insertError) throw insertError;
 
-        await Swal.fire({
+        await this.alertService.show({
         title: '¡Cuenta creada!',
         icon: 'success',
         text: 'Revisa tu email para confirmar tu cuenta',
