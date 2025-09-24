@@ -1,23 +1,23 @@
 import { Component, inject, effect } from '@angular/core';
 import { CommonModule } from '@angular/common';
-import { Router } from '@angular/router';
-import { SupabaseService } from '../../../../core/services/supabase';
-import { AuthService } from '../../../../core/services/auth.service';
+import { RouterLink } from '@angular/router';
+import { SupabaseService } from '../../../core/services/supabase';
+import { AuthService } from '../../../core/services/auth.service';
 import { AhorcadoGameService } from '../services/ahorcado.service';
 import { ALPHABET, BUTTON_CLASSES } from '../constants/ahorcado.constants';
+import { AlertService } from '../../../core/services/alert.service';
 
 @Component({
   selector: 'app-ahorcado-game',
-  imports: [CommonModule],
+  imports: [CommonModule, RouterLink],
   templateUrl: './ahorcado-game.html',
   styleUrl: './ahorcado-game.css'
 })
 export class AhorcadoGame {
-  
-  private router = inject(Router);
   private supabaseService = inject(SupabaseService);
   private authService = inject(AuthService);
   private gameService = inject(AhorcadoGameService);
+  private alertService = inject(AlertService);
 
   alphabet = ALPHABET;
   buttonClasses = BUTTON_CLASSES;
@@ -35,7 +35,8 @@ export class AhorcadoGame {
       } else {
         this.stopTimer();
         if (state.gameStatus !== 'playing') {
-          this.guardarScore();
+          this.guardarScore()
+          this.mostrarResultado();
         }
       }
     });
@@ -128,10 +129,6 @@ export class AhorcadoGame {
     this.gameService.iniciarNuevoJuego();
   }
 
-  volverAlMenu(): void {
-    this.router.navigate(['/home']);
-  }
-
   getProgressWidth(): number {
     const mostrar = this.gameState().palabraMostrar;
     const adivinar = this.gameState().palabraAdivinar;
@@ -149,7 +146,7 @@ export class AhorcadoGame {
 
   getHangmanImage(): string {
     const errores = 6 - this.gameState().intentosRestantes;
-    return `images/hangman-${errores}.png`;
+    return `images/hangman/hangman-${errores}.png`;
   }
 
   getHangmanAlt(): string {
@@ -164,5 +161,32 @@ export class AhorcadoGame {
       'Pierna derecha'
     ];
     return descriptions[errores] || 'Ahorcado';
+  }
+
+    private async mostrarResultado(): Promise<void> {
+    const state = this.gameState();
+    const resultado = state.gameStatus === 'won' ? '¡Ganaste!' : '¡Perdiste!';
+
+    const result = await this.alertService.show({
+      title: resultado,
+      html: `
+        <div style="text-align:center">
+          <div style="margin-bottom:1rem;">
+            <span style="display:inline-block; background:#1e90ff22; color:#1e90ff; font-weight:600; border-radius:12px; padding:0.4rem 1.2rem; margin-right:0.5rem;">
+              Puntaje: <b>${state.score ?? 0}</b>
+            </span>
+            <span style="display:inline-block; background:#28c87822; color:#28c878; font-weight:600; border-radius:12px; padding:0.4rem 1.2rem;">
+              Letras elegidas: <b>${state.letrasUsadas.length}</b>
+            </span>
+            <span style="display:inline-block; background:#ff4d4d22; color:#ff4d4d; font-weight:600; border-radius:12px; padding:0.4rem 1.2rem; margin-left:0.5rem;">
+              Tiempo: <b>${this.formatTime(state.tiempoTranscurrido)}</b>
+            </span>
+          </div>
+          <div style="font-size:1.1rem;">¿Queres jugar de nuevo?</div>
+        </div>
+      `,
+      confirmButtonText: 'Jugar de nuevo'
+    });
+    if (result.isConfirmed) this.volverAJugar();
   }
 }

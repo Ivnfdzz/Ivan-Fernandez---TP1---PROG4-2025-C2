@@ -5,7 +5,7 @@
         <div class="row justify-content-center mb-4">
             <div class="col-12 text-center">
                 <h1 class="game-title display-5 fw-bold mb-3">El Ahorcado</h1>
-                <button class="back-button btn btn-sm px-4 py-2" (click)="volverAlMenu()">
+                <button class="back-button btn btn-sm px-4 py-2" routerLink="/home">
                     Volver al Menú
                 </button>
             </div>
@@ -90,73 +90,5 @@
                 </div>
             </div>
         </div>
-
-        <!-- Modal de resultado mejorado -->
-        @if (gameState().gameStatus !== 'playing') {
-        <div class="modal show d-block" tabindex="-1" style="background-color: rgba(0,0,0,0.8);">
-            <div class="modal-dialog modal-dialog-centered">
-                <div class="modal-content">
-                    <div class="modal-body text-center p-5">
-
-                        @if (gameState().gameStatus === 'won') {
-                        <!-- Victoria con animación -->
-                        <div class="result-icon text-success pulse">
-                            🏆
-                        </div>
-                        <h2 class="result-title text-success">¡Felicitaciones!</h2>
-                        <p class="lead mb-3">¡Adivinaste la palabra!</p>
-
-                        } @else {
-                        <!-- Derrota con efectos -->
-                        <div class="result-icon text-danger shake">
-                            💀
-                        </div>
-                        <h2 class="result-title text-danger">Game Over</h2>
-                        <p class="lead mb-3">La palabra era:</p>
-                        }
-
-                        <!-- Palabra revelada con estilo -->
-                        <div class="word-display">
-                            <h6 class="mb-2 text-primary">
-                                @if (gameState().gameStatus === 'won') {
-                                } @else {
-                                La palabra era:
-                                }
-                            </h6>
-                            <h4 class="fw-bold text-white">{{gameState().palabraAdivinar.join('')}}</h4>
-                        </div>
-
-                        <!-- Estadísticas de la partida -->
-                        <div class="row mb-4">
-                            <div class="col-md-6 mb-3">
-                                <div class="time-badge d-inline-block px-4 py-3">
-                                    <h6 class="mb-1">Tiempo</h6>
-                                    <span class="h5">{{formatTime(gameState().tiempoTranscurrido)}}</span>
-                                </div>
-                            </div>
-                            <div class="col-md-6 mb-3">
-                                <div class="lives-badge bg-info d-inline-block px-4 py-3">
-                                    <h6 class="mb-1">Puntuación</h6>
-                                    <span class="h5">{{gameState().score || 0}}</span>
-                                </div>
-                            </div>
-                        </div>
-
-                        <!-- Botones de acción con efectos -->
-                        <div class="action-buttons d-flex gap-3 justify-content-center flex-wrap">
-                            <button class="btn btn-primary btn-lg px-4" (click)="volverAJugar()">
-                                Jugar de nuevo
-                            </button>
-                            <button class="btn btn-outline-light btn-lg px-4" (click)="volverAlMenu()">
-                                Menú principal
-                            </button>
-                        </div>
-
-                    </div>
-                </div>
-            </div>
-        </div>
-        }
-
     </div>
 </div>

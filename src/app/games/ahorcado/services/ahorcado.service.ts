@@ -1,5 +1,5 @@
 import { Injectable, signal, inject } from '@angular/core';
-import { SupabaseService } from '../../../../core/services/supabase';
+import { SupabaseService } from '../../../core/services/supabase';
 import { AhorcadoGameState, AhorcadoScore, AhorcadoStats } from '../models/ahorcado.interface';
 import { AHORCADO_CONFIG, PALABRAS_JUEGO } from '../constants/ahorcado.constants';
 

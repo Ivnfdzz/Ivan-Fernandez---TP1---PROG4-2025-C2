@@ -11,21 +11,6 @@
   text-shadow: 2px 2px 4px rgba(0,0,0,0.3);
 }
 
-.back-button {
-  background: var(--bg-card);
-  border: 1px solid var(--border-color);
-  color: var(--text-light);
-  border-radius: 8px;
-  padding: 8px 20px;
-  transition: all 0.3s ease;
-}
-
-.back-button:hover {
-  background: rgba(255,255,255,0.1);
-  color: var(--primary-color);
-  transform: translateX(-3px);
-}
-
 /* Cards del juego - mismo estilo que home */
 .game-card {
   background: var(--bg-card) !important;
