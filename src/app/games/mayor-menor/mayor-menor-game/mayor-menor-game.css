@@ -1,0 +1,115 @@
+.mayor-menor-game-container {
+  min-height: 100vh;
+  padding: 2rem 0;
+}
+
+.container {
+  max-width: 1200px; /* Más ancho */
+}
+
+.game-card {
+  padding: 3rem 2.5rem; /* Más padding */
+}
+
+.game-title {
+  color: var(--primary-color);
+  font-weight: 800;
+  text-shadow: 2px 2px 4px rgba(0,0,0,0.3);
+}
+
+.game-card {
+  background: var(--bg-card) !important;
+  border: 1px solid var(--border-color) !important;
+  border-radius: 12px !important;
+  transition: all 0.3s ease;
+  box-shadow: 0 8px 25px rgba(0,0,0,0.08);
+  padding: 2rem 1.5rem;
+}
+
+.game-card:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 8px 25px rgba(0,0,0,0.2);
+}
+
+.mazo-img, .carta-actual {
+  width: 200px;   /* Más grande */
+  height: 300px;  /* Más grande */
+  box-shadow: 0 10px 32px rgba(0,0,0,0.5);
+  border-radius: 16px;
+  background: #fff;
+  margin-bottom: 0.5rem;
+  object-fit: cover;
+}
+
+.mazo-contador, .timer-badge {
+  font-size: 1.2rem;
+  font-weight: 600;
+  color: white;
+  background: var(--primary-color);
+  padding: 2px 18px;
+  border-radius: 20px;
+  box-shadow: 0 2px 8px rgba(0, 119, 255, 0.3);
+  border: 2px solid #fff3;
+}
+
+.score-badges {
+  display: flex;
+  justify-content: center;
+  gap: 1.5rem;
+  margin-bottom: 0.5rem;
+}
+
+.score-badge {
+  background: rgba(30, 144, 255, 0.15);
+  color: #1e90ff;
+  font-weight: 600;
+  border-radius: 12px;
+  padding: 0.3rem 1.1rem;
+  font-size: 1.1rem;
+  box-shadow: 0 2px 8px rgba(0,0,0,0.08);
+  border: 1px solid #1e90ff33;
+}
+
+.score-badge.aciertos {
+  background: rgba(40, 200, 120, 0.15);
+  color: #28c878;
+  border: 1px solid #28c87833;
+}
+
+.controles {
+  display: flex;
+  justify-content: center;
+  gap: 2rem;
+  margin-top: 1.2rem;
+}
+
+.btn-primary {
+  padding: 0.7rem 2.2rem;
+  font-size: 1.1rem;
+  border-radius: 8px;
+  font-weight: 600;
+  background: var(--primary-color);
+  color: #fff;
+  border: none;
+  transition: background 0.2s, transform 0.2s;
+}
+
+.btn-primary:disabled {
+  background: #888;
+  cursor: not-allowed;
+}
+
+.btn-primary:hover:not(:disabled) {
+  background: #0d6efd;
+  transform: scale(1.07);
+}
+
+@media (max-width: 900px) {
+  .game-card {
+    padding: 1rem 0.5rem;
+  }
+  .mazo-img, .carta-actual {
+    width: 90px;
+    height: 135px;
+  }
+}

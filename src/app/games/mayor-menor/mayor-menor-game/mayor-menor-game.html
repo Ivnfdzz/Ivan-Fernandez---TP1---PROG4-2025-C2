@@ -1,0 +1,51 @@
+<div class="mayor-menor-game-container">
+    <div class="container">
+
+        <div class="row justify-content-center mb-4">
+            <div class="col-12 text-center">
+                <h1 class="game-title display-5 fw-bold mb-3">¿Mayor o menor?</h1>
+                <button class="back-button btn btn-sm px-4 py-2" routerLink="/home">
+                    Volver al Menú
+                </button>
+            </div>
+        </div>
+
+        <div class="row justify-content-center">
+            <div class="col-lg-8">
+                <div class="row">
+                    <!-- Mazo -->
+                    <div class="col-md-5 mb-4">
+                        <div class="game-card h-100 d-flex flex-column align-items-center justify-content-center">
+                            <div class="timer-badge mb-2">
+                                Tiempo: {{ tiempoRestante() }}s
+                            </div>
+                            <img class="mazo-img mb-1" src="images/mayor-menor/mazo.png" alt="Mazo" />
+                            <span class="mazo-contador">{{ cartasRestantes() }}</span>
+                        </div>
+                    </div>
+                    <!-- Carta y controles -->
+                    <div class="col-md-7">
+                        <div
+                            class="game-card mb-4 text-center d-flex flex-column align-items-center justify-content-center">
+                            <div class="score-badges mb-3">
+                                <span class="score-badge puntos">Puntos: <b>{{ puntos() }}</b></span>
+                                <span class="score-badge aciertos ms-2">Aciertos: <b>{{ aciertos() }}</b></span>
+                            </div>
+                            @if (carta) {
+                            <img class="carta-actual mb-3"
+                                [src]="'images/mayor-menor/' + carta.palo + '/' + carta.palo + '-' + carta.valor + '.png'"
+                                alt="Carta actual" />
+                            }
+                            <div class="controles mt-3">
+                                <button (click)="jugar('mayor')" [disabled]="animando() || !partidaActiva()"
+                                    class="btn btn-primary mx-2">Mayor</button>
+                                <button (click)="jugar('menor')" [disabled]="animando() || !partidaActiva()"
+                                    class="btn btn-primary mx-2">Menor</button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>

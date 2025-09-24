@@ -1,0 +1,115 @@
+<div class="mayor-menor-intro d-flex align-items-center">
+    <div class="container">
+        <div class="row justify-content-center">
+            <div class="col-lg-8 col-xl-6">
+                
+                <!-- Header con estilo -->
+                <div class="title-section text-center">
+                    <h1 class="display-4 fw-bold ">
+                        Mayor o Menor
+                    </h1>
+                    <p class="lead">
+                        ¡Pon a prueba tu intuición y suerte adivinando si la próxima carta será mayor o menor!
+                    </p>
+                </div>
+                
+                <div class="text-center p-2">
+                    <a class="nav-link play-button btn btn-lg pulse" routerLink="/mayor-menor/play">Empezar a jugar</a>
+                </div>
+
+                <!-- Instrucciones con efecto glass -->
+                <div class="instruction-card shadow-lg mb-2">
+                    <div class="card-body p-5">
+                        <h3 class="card-title text-center mb-4 text-white">
+                            ¿Cómo se juega?
+                        </h3>
+                        
+                        <div class="row g-4">
+                            <div class="col-md-6">
+                                <div class="d-flex">
+                                    <div class="flex-shrink-0">
+                                        <div class="step-number">
+                                            <strong>1</strong>
+                                        </div>
+                                    </div>
+                                    <div class="flex-grow-1 ms-3">
+                                        <h6 class="fw-bold text-white">Observa la carta actual</h6>
+                                        <p class="text-light mb-0">
+                                            Se mostrará una carta de la baraja en pantalla.
+                                        </p>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <div class="col-md-6">
+                                <div class="d-flex">
+                                    <div class="flex-shrink-0">
+                                        <div class="step-number">
+                                            <strong>2</strong>
+                                        </div>
+                                    </div>
+                                    <div class="flex-grow-1 ms-3">
+                                        <h6 class="fw-bold text-white">Elige tu predicción</h6>
+                                        <p class="text-light mb-0">
+                                            Debes adivinar si la siguiente carta será mayor o menor que la actual.
+                                        </p>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <div class="col-md-6">
+                                <div class="d-flex">
+                                    <div class="flex-shrink-0">
+                                        <div class="step-number">
+                                            <strong>3</strong>
+                                        </div>
+                                    </div>
+                                    <div class="flex-grow-1 ms-3">
+                                        <h6 class="fw-bold text-white">Descubre el resultado</h6>
+                                        <p class="text-light mb-0">
+                                            Se revela la siguiente carta y se verifica si tu predicción fue correcta.
+                                        </p>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <div class="col-md-6">
+                                <div class="d-flex">
+                                    <div class="flex-shrink-0">
+                                        <div class="step-number">
+                                            <strong>4</strong>
+                                        </div>
+                                    </div>
+                                    <div class="flex-grow-1 ms-3">
+                                        <h6 class="fw-bold text-white">Sigue jugando</h6>
+                                        <p class="text-light mb-0">
+                                            Continúa adivinando hasta que se termine el tiempo o completes la baraja.
+                                        </p>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Sistema de puntuación -->
+                <div class="score-info text-center mb-2 p-4">
+                    <h5 class="fw-bold text-warning mb-3">Sistema de Puntuación</h5>
+                    <div class="row">
+                        <div class="col-md-4 mb-2 offset-md-2">
+                            <strong class="text-success">Acierto:</strong><br>  
+                            <span class="text-light">+10 puntos</span>
+                        </div>
+                        <div class="col-md-4 mb-2">
+                            <strong class="text-danger">Error:</strong><br>
+                            <span class="text-light">-5 puntos</span>
+                        </div>
+                    </div>
+                    <small class="text-light d-block mt-2">
+                        ¡Acierta la mayor cantidad posible de veces seguidas para lograr el mejor puntaje!
+                    </small>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
