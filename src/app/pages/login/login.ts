@@ -49,14 +49,27 @@ export class Login {
     return FormValidationUtils.isPasswordInvalid(this.loginForm);
   }
 
-  async fastLogin(){
+  async fastLogin(usuario: number){
     if (!this.cargando) {
       this.cargando = true;
 
-      this.loginForm.patchValue({
-        email: 'fastuser@gmail.com',
-        password: '123456'
-      });
+      if (usuario === 1) {
+        this.loginForm.patchValue({
+          email: 'usuario1@gmail.com',
+          password: '123456'
+        });
+      } else if (usuario === 2) {
+        this.loginForm.patchValue({
+          email: 'usuario2@gmail.com',
+          password: '123456'
+        });
+      } else if (usuario === 3) {
+        this.loginForm.patchValue({
+          email: 'usuario3@gmail.com',
+          password: '123456'
+        });
+      }
+      
       this.cargando = false;
       }
   }
