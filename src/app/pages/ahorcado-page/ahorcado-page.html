@@ -2,7 +2,7 @@
     <div class="container">
         <div class="row justify-content-center">
             <div class="col-lg-8 col-xl-6">
-
+                
                 <!-- Header con estilo -->
                 <div class="title-section text-center">
                     <h1 class="display-4 fw-bold ">
@@ -12,6 +12,10 @@
                         ¡Pon a prueba tu vocabulario en este clásico juego de palabras!
                     </p>
                 </div>
+                
+                <div class="text-center p-2">
+                    <a class="nav-link play-button btn btn-lg pulse" routerLink="/ahorcado/play">Empezar a jugar</a>
+                </div>
 
                 <!-- Instrucciones con efecto glass -->
                 <div class="instruction-card shadow-lg mb-2">
@@ -19,7 +23,7 @@
                         <h3 class="card-title text-center mb-4 text-white">
                             ¿Cómo se juega?
                         </h3>
-
+                        
                         <div class="row g-4">
                             <div class="col-md-6">
                                 <div class="d-flex">
@@ -110,14 +114,6 @@
                         ¡Mientras más rápido y con menos errores, mayor puntaje!
                     </small>
                 </div>
-
-
-                <div class="text-center">
-                    <button class="play-button btn btn-lg px-5 py-3 pulse" (click)="jugar()">
-                        ¡Empezar a Jugar!
-                    </button>
-                </div>
-
             </div>
         </div>
     </div>
