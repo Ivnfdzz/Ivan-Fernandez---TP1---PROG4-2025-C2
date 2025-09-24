@@ -5,6 +5,5 @@ import { AuthService } from '../services/auth.service';
 export const authGuard = () => {
     const authService = inject(AuthService);
     const router = inject(Router);
-
     return authService.usuarioActual() ? true : router.parseUrl('/login');
 };
