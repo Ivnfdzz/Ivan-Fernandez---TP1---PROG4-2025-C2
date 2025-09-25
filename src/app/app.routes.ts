@@ -1,12 +1,13 @@
 import { Routes } from '@angular/router';
 import { authGuard } from './core/guards/auth.guard';
+import { AlreadyLoggedGuard } from './core/guards/alreadyLogged.guard';
 
 export const routes: Routes = [
     { path: '', redirectTo: '/home', pathMatch: 'full' },
     { path: 'home', loadComponent: () => import('./pages/home/home').then(m => m.Home) },
     { path: 'quien-soy', loadComponent: () => import('./pages/quien-soy/quien-soy').then(m => m.QuienSoy), canActivate: [authGuard] },
-    { path: 'login', loadComponent: () => import('./pages/login/login').then(m => m.Login) },
-    { path: 'registro', loadComponent: () => import('./pages/registro/registro').then(m => m.Registro) },
+    { path: 'login', loadComponent: () => import('./pages/login/login').then(m => m.Login), canActivate: [AlreadyLoggedGuard] },
+    { path: 'registro', loadComponent: () => import('./pages/registro/registro').then(m => m.Registro), canActivate: [AlreadyLoggedGuard]  },
     
     // Rutas protegidas
     { path: 'ahorcado', loadComponent: () => import('./pages/ahorcado-page/ahorcado-page').then(m => m.AhorcadoPage) },
