@@ -53,10 +53,22 @@ export class MayorMenorService {
 
     jugar(prediccion: 'mayor' | 'menor'): {acierto: boolean; carta: Carta} | null {
         if (!this.cartaActual || this.mazo.length === 0) return null;
-        const siguiente = this.mazo.shift()!;
+
+        // Tomar la siguiente carta
+        let siguiente = this.mazo.shift()!;
+        // Si el valor es igual al de la carta actual, buscar una diferente
+        if (siguiente.valor === this.cartaActual.valor) {
+            const idx = this.mazo.findIndex(c => c.valor !== this.cartaActual!.valor);
+            if (idx !== -1) {
+                // Sacar esa carta del mazo y usarla
+                siguiente = this.mazo.splice(idx, 1)[0];
+            }
+            // Si no hay carta diferente, se usa la que salió (última del mazo)
+        }
+
         const acierto =
-        (prediccion === 'mayor' && siguiente.valor > this.cartaActual.valor) ||
-        (prediccion === 'menor' && siguiente.valor < this.cartaActual.valor);
+            (prediccion === 'mayor' && siguiente.valor > this.cartaActual.valor) ||
+            (prediccion === 'menor' && siguiente.valor < this.cartaActual.valor);
 
         if (acierto){
             this.puntos += MAYOR_MENOR_CONFIG.PUNTOS_ACIERTO;
