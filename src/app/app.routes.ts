@@ -16,4 +16,5 @@ export const routes: Routes = [
     { path: 'mayor-menor/play', loadComponent: () => import('./games/mayor-menor/mayor-menor-game/mayor-menor-game').then(m => m.MayorMenorGame), canActivate: [authGuard] },
     { path: 'preguntados', loadComponent: () => import('./pages/preguntados-page/preguntados-page').then(m => m.PreguntadosPage) },
     { path: 'preguntados/play', loadComponent: () => import('./games/preguntados/preguntados-game/preguntados-game').then(m => m.PreguntadosGame), canActivate: [authGuard] },
+    { path: 'song-guesser/play', loadComponent: () => import('./games/song-guesser/song-guesser-game/song-guesser-game').then(m => m.SongGuesserGame) },
 ];

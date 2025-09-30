@@ -1,0 +1,111 @@
+.song-guesser-game-container {
+  min-height: 100vh;
+  padding: 2rem 0;
+}
+
+.game-title {
+  color: var(--primary-color);
+  font-weight: 800;
+  text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.3);
+}
+
+.game-card {
+  background: var(--bg-card) !important;
+  border: 1px solid var(--border-color) !important;
+  border-radius: 12px !important;
+  transition: all 0.3s ease;
+  box-shadow: 0 8px 25px rgba(0, 0, 0, 0.08);
+  padding-left: 2rem !important;
+  padding-right: 2rem !important;
+  max-width: 480px;
+  margin-left: auto;
+  margin-right: auto;
+}
+
+.artist-select-panel {
+  max-width: 350px;
+  margin: 0 auto;
+}
+
+.audio-panel .playing-feedback {
+  color: var(--primary-color);
+  font-size: 1.2rem;
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  justify-content: center;
+}
+
+.guess-timer {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  font-size: 1.1rem;
+  justify-content: center;
+}
+
+.input-panel input {
+  width: 260px;
+}
+
+.countdown-overlay {
+  position: absolute;
+  top: 40%;
+  left: 50%;
+  transform: translate(-50%, -40%);
+  background: #0a2342ee;
+  border-radius: 16px;
+  padding: 2rem 3rem;
+  text-align: center;
+  z-index: 10;
+}
+.countdown-number {
+  font-size: 3.5rem;
+  font-weight: bold;
+  color: var(--primary-color);
+}
+.countdown-text {
+  font-size: 1.3rem;
+  margin-top: 0.5rem;
+}
+
+.history-card {
+  padding-left: 1.5rem !important;
+  padding-right: 1.5rem !important;
+}
+
+.history-card ul {
+  margin: 0;
+  padding-left: 0;
+}
+.history-card li {
+  font-size: 1rem;
+  margin-bottom: 0.2rem;
+  color: var(--text-primary);
+  text-align: center;
+}
+
+.autocomplete-dropdown {
+  position: absolute;
+  top: 48px;
+  left: 0;
+  right: 0;
+  background: rgb(26, 26, 46);
+  border: 1px solid var(--border-color);
+  border-radius: 8px;
+  z-index: 20;
+  max-height: 180px;
+  overflow-y: auto;
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+.autocomplete-dropdown li {
+  padding: 8px 16px;
+  cursor: pointer;
+  color: var(--text-primary);
+}
+.autocomplete-dropdown li:hover {
+  background: var(--primary-color);
+  color: #fff;
+}

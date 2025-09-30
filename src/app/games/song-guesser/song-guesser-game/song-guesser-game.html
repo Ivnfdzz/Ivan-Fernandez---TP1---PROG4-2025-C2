@@ -1,0 +1,104 @@
+<div class="song-guesser-game-container">
+    <div class="container">
+
+        <!-- Título y botón volver -->
+        <div class="row justify-content-center mb-4">
+            <div class="col-12 text-center">
+                <h1 class="game-title display-5 fw-bold mb-3">Adivina la Canción</h1>
+                <button class="back-button btn btn-sm px-4 py-2" routerLink="/home">
+                    Volver al Menú
+                </button>
+            </div>
+        </div>
+
+        <div class="row justify-content-center">
+            <div class="col-lg-6 col-md-8">
+
+                <!-- Card principal del juego -->
+                <div class="game-card p-3">
+
+                    <!-- Selección de artista -->
+                    @if (gameState() === 'init') {
+                    <div class="artist-select-panel mb-2">
+                        <label class="form-label text-center w-100">Elegí un artista o deja vacío para
+                            aleatorio:</label>
+                        <input type="text" [(ngModel)]="selectedArtist" class="form-control mb-2"
+                            placeholder="Artista favorito..." name="artist">
+                        <div class="d-flex justify-content-center">
+                            <button (click)="startGame()" [disabled]="loading()" class="btn btn-primary">Jugar</button>
+                        </div>
+                    </div>
+                    }
+
+                    <!-- Juego en curso -->
+                    @if (gameState() !== 'init') {
+                    <div class="mb-3 d-flex flex-wrap gap-2 justify-content-center align-items-center">
+                        <span class="badge bg-secondary">Artista: <b>{{ artist() }}</b></span>
+                        <span class="badge bg-success">Aciertos: {{ guessed() }}</span>
+                        <span class="badge bg-danger">Errores: {{ errors() }}/{{ SG_CONFIG.MAX_ERRORS }}</span>
+                        <span class="badge bg-primary">Restantes: {{ SG_CONFIG.ROUNDS - currentIndex() }}</span>
+                    </div>
+
+                    <!-- Cuenta regresiva -->
+                    @if (gameState() === 'countdown') {
+                    <div class="countdown-overlay">
+                        <div class="countdown-number">{{ countdown() }}</div>
+                        <div class="countdown-text">¡Prepárate!</div>
+                    </div>
+                    }
+
+                    <!-- Panel de audio y feedback -->
+                    <div class="audio-panel mb-2 text-center">
+                        <audio #audio></audio>
+                        @if (gameState() === 'playing') {
+                        <div class="playing-feedback">
+                            <i class="fa fa-music fa-2x"></i>
+                            <span>Escuchando...</span>
+                        </div>
+                        }
+                        @if (gameState() === 'guessing') {
+                        <div class="guess-timer">
+                            <span>¡Adivina la canción!</span>
+                            <span class="timer badge bg-primary">{{ guessTimeLeft() }}s</span>
+                        </div>
+                        }
+                    </div>
+
+                    <!-- Input de respuesta -->
+                    @if (gameState() === 'guessing') {
+                    <div class="input-panel mb-2 d-flex flex-column align-items-center position-relative">
+                        <input type="text" [(ngModel)]="userInput" (input)="onInputChange()"
+                            (keyup.enter)="handleAnswer()" class="form-control mb-2"
+                            placeholder="Título de la canción..." name="respuesta" autocomplete="off">
+                        @if (showDropdown()) {
+                        <ul class="autocomplete-dropdown">
+                            @for (track of filteredTracks(); track track.trackId) {
+                            <li (click)="selectTrack(track)">
+                                {{ track.trackName }}
+                            </li>
+                            }
+                        </ul>
+                        }
+                        <button (click)="handleAnswer()" class="btn btn-primary mt-2">Enviar</button>
+                    </div>
+                    }
+                    }
+                </div>
+
+                <!-- Card de historial de canciones -->
+                @if (gameState() !== 'init' && playedTracks().length > 0) {
+                <div class="game-card p-3 mt-3 history-card">
+                    <h5 class="text-primary text-center mb-2">Historial de canciones reproducidas</h5>
+                    <ul class="list-unstyled text-center mb-0">
+                        @for (track of playedTracks(); track track.trackId) {
+                        <li>
+                            <span class="fw-semibold">{{ track.trackName }}</span>
+                        </li>
+                        }
+                    </ul>
+                </div>
+                }
+            </div>
+        </div>
+    </div>
+</div>
