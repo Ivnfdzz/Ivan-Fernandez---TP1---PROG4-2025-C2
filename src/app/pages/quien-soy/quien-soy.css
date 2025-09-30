@@ -1,0 +1,33 @@
+.explicacion-lista {
+  padding-left: 1.2rem;
+  margin-bottom: 1.5rem;
+}
+.explicacion-lista li {
+  margin-bottom: 0.7rem;
+  font-size: 1.08rem;
+}
+
+.card {
+  border-radius: 18px;
+}
+
+.alert {
+  border-radius: 12px;
+  font-size: 1.05rem;
+}
+
+.badge {
+  font-size: 1rem;
+  padding: 0.4em 1em;
+}
+
+.fa-music,
+.fa-gamepad,
+.fa-question-circle,
+.fa-lightbulb {
+  opacity: 0.85;
+}
+
+.fa-star {
+  vertical-align: -2px;
+}
