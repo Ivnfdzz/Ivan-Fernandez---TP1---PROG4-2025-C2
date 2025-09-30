@@ -82,7 +82,7 @@ export class MayorMenorGame {
     const userId = this.authService.infoUsuario()?.id;
     if (userId) await this.mayorMenorService.guardarScore(userId);
 
-    const result = await this.alertService.show({
+    const result = await this.alertService.showAlert({
         title: `${motivo === 'tiempo' ? '¡Se acabó el tiempo!' : '¡No quedan cartas!'}`,
         html: `
           <div style="text-align:center">

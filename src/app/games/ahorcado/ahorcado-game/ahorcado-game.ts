@@ -167,7 +167,7 @@ export class AhorcadoGame {
     const state = this.gameState();
     const resultado = state.gameStatus === 'won' ? '¡Ganaste!' : '¡Perdiste!';
 
-    const result = await this.alertService.show({
+    const result = await this.alertService.showAlert({
       title: resultado,
       html: `
         <div style="text-align:center">

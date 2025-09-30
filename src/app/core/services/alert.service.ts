@@ -1,11 +1,11 @@
 import { Injectable } from "@angular/core";
-import Swal, {SweetAlertIcon} from "sweetalert2";
+import Swal, {SweetAlertIcon, SweetAlertPosition} from "sweetalert2";
 
 @Injectable({
     providedIn: 'root'
 })
 export class AlertService {
-    async show(options:{
+    async showAlert(options:{
         title: string,
         text?: string,
         icon?: SweetAlertIcon,
@@ -27,5 +27,23 @@ export class AlertService {
         });
     }
 
-
+    async showToast(options:{
+        text?: string,
+        icon?: SweetAlertIcon,
+        position?: SweetAlertPosition,
+        timer?: number
+    }){
+        return Swal.fire({
+            toast: true,
+            position: options.position ?? 'top-end',
+            icon: options.icon,
+            text: options.text,
+            timer: options.timer ?? 2500,
+            timerProgressBar: true,
+            background: 'var(--bg-card)',
+            color: 'var(--text-primary)',
+            showConfirmButton: false,
+            showCancelButton: false,
+        })
+    }
 }

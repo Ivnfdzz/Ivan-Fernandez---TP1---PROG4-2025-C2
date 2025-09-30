@@ -51,9 +51,19 @@ export class PreguntadosGame {
     if (opcion === pregunta.correct_answer) {
       this.puntaje.update(p => p + PREGUNTADOS_CONFIG.PUNTOS_ACIERTO);
       this.aciertos.update(a => a + 1);
+      this.alertService.showToast({
+        text: '¡Correcto!',
+        icon: 'success',
+        position: 'bottom-right',
+      });
     } else {
       this.puntaje.update(p => p - PREGUNTADOS_CONFIG.PUNTOS_ERROR);
       this.errores.update(e => e + 1);
+      this.alertService.showToast({
+        text: 'Incorrecto',
+        icon: 'error',
+        position: 'bottom-right',
+      });
     }
 
     if (this.esFinDePartida()) {
@@ -79,7 +89,7 @@ export class PreguntadosGame {
       });
     }
 
-    const result = await this.alertService.show({
+    const result = await this.alertService.showAlert({
       title: '¡Partida finalizada!',
       html: `
         <div style="text-align:center">

@@ -32,7 +32,7 @@ export class AuthService {
         await this.supabaseService.sb.auth.signOut();
         this.usuarioActual.set(null);
         this.infoUsuario.set(null);
-        await this.alertService.show({
+        await this.alertService.showAlert({
             title: 'Sesión cerrada',
             icon: 'info',
             text: 'Has cerrado sesión correctamente',
@@ -50,7 +50,7 @@ export class AuthService {
             
 
             if (respuesta.error) {
-                await this.alertService.show({
+                await this.alertService.showAlert({
                 title: 'Error al iniciar sesión',
                 icon: 'error',
                 text: 'Verifica tus credenciales e intenta nuevamente',
@@ -67,7 +67,7 @@ export class AuthService {
                 await this.setUserInfo(user.id);
             }
 
-            await this.alertService.show({
+            await this.alertService.showAlert({
                 title: '¡Bienvenido!',
                 icon: 'success',
                 text: 'Has iniciado sesión correctamente',
@@ -93,7 +93,7 @@ export class AuthService {
             if (error.message.includes('User already registered')) {
                 msj = 'Ya existe una cuenta con este email';
             }
-            await this.alertService.show({
+            await this.alertService.showAlert({
                 title: 'Error al crear cuenta',
                 icon: 'error',
                 text: msj,
@@ -117,7 +117,7 @@ export class AuthService {
         ]);
         if (insertError) throw insertError;
 
-        await this.alertService.show({
+        await this.alertService.showAlert({
         title: '¡Cuenta creada!',
         icon: 'success',
         text: 'Revisa tu email para confirmar tu cuenta',
