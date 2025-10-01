@@ -8,6 +8,7 @@ export const routes: Routes = [
     { path: 'quien-soy', loadComponent: () => import('./pages/quien-soy/quien-soy').then(m => m.QuienSoy), canActivate: [authGuard] },
     { path: 'login', loadComponent: () => import('./pages/login/login').then(m => m.Login), canActivate: [AlreadyLoggedGuard] },
     { path: 'registro', loadComponent: () => import('./pages/registro/registro').then(m => m.Registro), canActivate: [AlreadyLoggedGuard]  },
+    { path: 'resultados', loadComponent: () => import ('./pages/resultados/resultados').then(m => m.Resultados), canActivate: [authGuard] },
     
     // Rutas protegidas
     { path: 'ahorcado', loadComponent: () => import('./pages/ahorcado-page/ahorcado-page').then(m => m.AhorcadoPage) },

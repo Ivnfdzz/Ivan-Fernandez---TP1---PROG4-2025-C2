@@ -1,0 +1,207 @@
+<div class="container py-5 resultados-container">
+    <h1 class="text-primary mb-5 text-center fw-bold">Rankings de Juegos</h1>
+    <div class="row g-4">
+        <!-- Arriba -->
+        <div class="col-md-6">
+            <!-- Ahorcado -->
+            <div class="result-card">
+                <div class="result-title text-success mb-3 toggle-header" (click)="ahorcadoOpen.set(!ahorcadoOpen())"
+                    style="cursor:pointer;">
+                    <i class="fas fa-user-secret me-2"></i>
+                    Ahorcado
+                    <i class="fas float-end" [ngClass]="ahorcadoOpen() ? 'fa-chevron-up' : 'fa-chevron-down'"></i>
+                </div>
+                @if (ahorcadoOpen()) {
+                <div class="table-responsive">
+                    <table class="table table-dark table-striped table-bordered align-middle mb-0">
+                        <thead>
+                            <tr>
+                                <th>#</th>
+                                <th>Jugador</th>
+                                <th>Puntaje</th>
+                                <th>Tiempo</th>
+                                <th>Victoria</th>
+                                <th>Fecha</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            @if (ahorcadoScores().length === 0) {
+                            <tr>
+                                <td colspan="6" class="text-center text-muted">Sin datos</td>
+                            </tr>
+                            }
+                            @for (score of ahorcadoScores(); track score.id) {
+                            <tr>
+                                <td><span class="puesto-badge">{{ $index + 1 }}</span></td>
+                                <td>{{ userNamesMap()[score.userId] }}</td>
+                                <td>{{ score.score }}</td>
+                                <td>{{ score.time }}s</td>
+                                <td>{{ score.won ? 'Sí' : 'No' }}</td>
+                                <td>{{ score.created_at ? (score.created_at | date:'short') : '-' }}</td>
+                            </tr>
+                            }
+                        </tbody>
+                    </table>
+                </div>
+                }
+            </div>
+        </div>
+        <div class="col-md-6">
+            <!-- Mayor o Menor -->
+            <div class="result-card">
+                <div class="result-title text-primary mb-3 toggle-header"
+                    (click)="mayorMenorOpen.set(!mayorMenorOpen())" style="cursor:pointer;">
+                    <i class="fas fa-sort-numeric-up me-2"></i>
+                    Mayor o Menor
+                    <i class="fas float-end" [ngClass]="mayorMenorOpen() ? 'fa-chevron-up' : 'fa-chevron-down'"></i>
+                </div>
+                @if (mayorMenorOpen()) {
+                <div class="table-responsive">
+                    <table class="table table-dark table-striped table-bordered align-middle mb-0">
+                        <thead>
+                            <tr>
+                                <th>#</th>
+                                <th>Jugador</th>
+                                <th>Puntaje</th>
+                                <th>Aciertos</th>
+                                <th>Errores</th>
+                                <th>Fecha</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            @if (mayorMenorScores().length === 0) {
+                            <tr>
+                                <td colspan="6" class="text-center text-muted">Sin datos</td>
+                            </tr>
+                            }
+                            @for (score of mayorMenorScores(); track score.id) {
+                            <tr>
+                                <td><span class="puesto-badge">{{ $index + 1 }}</span></td>
+                                <td>{{ userNamesMap()[score.userId] }}</td>
+                                <td>{{ score.score }}</td>
+                                <td>{{ score.aciertos }}</td>
+                                <td>{{ score.errores }}</td>
+                                <td>{{ score.created_at ? (score.created_at | date:'short') : '-' }}</td>
+                            </tr>
+                            }
+                        </tbody>
+                    </table>
+                </div>
+                }
+            </div>
+        </div>
+        <!-- Abajo -->
+        <div class="col-md-6">
+            <!-- Preguntados -->
+            <div class="result-card">
+                <div class="result-title text-warning mb-3 toggle-header"
+                    (click)="preguntadosOpen.set(!preguntadosOpen())" style="cursor:pointer;">
+                    <i class="fas fa-question-circle me-2"></i>
+                    Preguntados
+                    <i class="fas float-end" [ngClass]="preguntadosOpen() ? 'fa-chevron-up' : 'fa-chevron-down'"></i>
+                </div>
+                @if (preguntadosOpen()) {
+                <div class="table-responsive">
+                    <table class="table table-dark table-striped table-bordered align-middle mb-0">
+                        <thead>
+                            <tr>
+                                <th>#</th>
+                                <th>Jugador</th>
+                                <th>Puntaje</th>
+                                <th>Aciertos</th>
+                                <th>Errores</th>
+                                <th>Fecha</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            @if (preguntadosScores().length === 0) {
+                            <tr>
+                                <td colspan="6" class="text-center text-muted">Sin datos</td>
+                            </tr>
+                            }
+                            @for (score of preguntadosScores(); track score.id) {
+                            <tr>
+                                <td><span class="puesto-badge">{{ $index + 1 }}</span></td>
+                                <td>{{ userNamesMap()[score.userId] }}</td>
+                                <td>{{ score.score }}</td>
+                                <td>{{ score.correct_answers }}</td>
+                                <td>{{ score.incorrect_answers }}</td>
+                                <td>{{ score.created_at ? (score.created_at | date:'short') : '-' }}</td>
+                            </tr>
+                            }
+                        </tbody>
+                    </table>
+                </div>
+                }
+            </div>
+        </div>
+        <div class="col-md-6">
+            <!-- Adivina la Canción -->
+            <div class="result-card">
+                <div class="result-title text-info mb-3 toggle-header" (click)="songGuesserOpen.set(!songGuesserOpen())"
+                    style="cursor:pointer;">
+                    <i class="fas fa-music me-2"></i>
+                    Adivina la Canción
+                    <i class="fas float-end" [ngClass]="songGuesserOpen() ? 'fa-chevron-up' : 'fa-chevron-down'"></i>
+                </div>
+                @if (songGuesserOpen()) {
+                <div class="table-responsive">
+                    <table class="table table-dark table-striped table-bordered align-middle mb-0">
+                        <thead>
+                            <tr>
+                                <th>#</th>
+                                <th>Jugador</th>
+                                <th>Puntaje</th>
+                                <th>Aciertos</th>
+                                <th>Errores</th>
+                                <th>Artist</th>
+                                <th>Canciones</th>
+                                <th>Fecha</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            @if (songGuesserScores().length === 0) {
+                            <tr>
+                                <td colspan="6" class="text-center text-muted">Sin datos</td>
+                            </tr>
+                            }
+                            @for (score of songGuesserScores(); track score.id) {
+                            <tr>
+                                <td><span class="puesto-badge">{{ $index + 1 }}</span></td>
+                                <td>{{ userNamesMap()[score.userId] }}</td>
+                                <td>{{ score.score }}</td>
+                                <td>{{ score.guessed }}</td>
+                                <td>{{ score.errors }}</td>
+                                <td>{{ score.artist }}</td>
+                                <td>
+                                    <button class="btn btn-sm btn-outline-info"
+                                        (click)="openSongModal(score.tracks, score)">
+                                        Ver canciones
+                                    </button>
+                                </td>
+                                <td>{{ score.created_at ? (score.created_at | date:'short') : '-' }}</td>
+                            </tr>
+                            }
+                        </tbody>
+                    </table>
+                </div>
+                }
+            </div>
+        </div>
+    </div>
+    @if (showSongModal()) {
+    <div class="modal-canciones-backdrop" (click)="closeSongModal()">
+        <div class="modal-canciones-content" (click)="$event.stopPropagation()">
+            <h5 class="mb-3">
+                {{ userNamesMap()[selectedSongScore()?.userId] }} - {{ selectedSongScore()?.score }} pts - {{ selectedSongScore()?.artist }}
+            </h5>
+            <ul>
+                @for (track of modalSongTracks(); track track.id) {
+                <li><strong>{{ track.name }}</strong></li>
+                }
+            </ul>
+            <button class="btn btn-sm btn-secondary mt-2" (click)="closeSongModal()">Cerrar</button>
+        </div>
+    </div>
+    }
+</div>
