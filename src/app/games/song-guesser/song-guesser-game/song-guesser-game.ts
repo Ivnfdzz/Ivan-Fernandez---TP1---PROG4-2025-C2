@@ -181,6 +181,7 @@ handleAnswerTimeout() {
     position: 'bottom-right',
   });
 
+  this.userInput = '';
   this.gameState.set('feedback');
 
   setTimeout(() => {
