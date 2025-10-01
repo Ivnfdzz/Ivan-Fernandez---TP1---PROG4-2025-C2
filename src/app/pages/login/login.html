@@ -53,11 +53,12 @@
 
                     <div class="text-center mt-3">
                         <p>¿No tienes cuenta? <a routerLink="/registro" class="text-primary">Regístrate aquí</a></p>
-                        <hr>
                         <p>Usuarios de prueba:</p>
-                        <p><a href="#" (click)="fastLogin(1); $event.preventDefault()" class="text-muted">Usuario 1</a></p>
-                        <p><a href="#" (click)="fastLogin(2); $event.preventDefault()" class="text-muted">Usuario 2</a></p>
-                        <p><a href="#" (click)="fastLogin(3); $event.preventDefault()" class="text-muted">Usuario 3</a></p>
+                        <div class="d-flex justify-content-center gap-5">
+                            <a href="#" (click)="fastLogin(1); $event.preventDefault()" class="text-muted">Usuario 1</a>
+                            <a href="#" (click)="fastLogin(2); $event.preventDefault()" class="text-muted">Usuario 2</a>
+                            <a href="#" (click)="fastLogin(3); $event.preventDefault()" class="text-muted">Usuario 3</a>
+                        </div>
                     </div>
                 </div>
             </div>
