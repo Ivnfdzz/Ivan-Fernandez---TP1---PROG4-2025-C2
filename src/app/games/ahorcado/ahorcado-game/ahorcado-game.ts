@@ -172,6 +172,7 @@ export class AhorcadoGame {
       title: resultado,
       html: `
         <div style="text-align:center">
+        <span stlye="margin-bottom:5rem;">La palabra era: ${state.palabraAdivinar.join('')}</span>
           <div style="margin-bottom:1rem;">
             <span style="display:inline-block; background:#1e90ff22; color:#1e90ff; font-weight:600; border-radius:12px; padding:0.4rem 1.2rem; margin-right:0.5rem;">
               Puntaje: <b>${state.score ?? 0}</b>
