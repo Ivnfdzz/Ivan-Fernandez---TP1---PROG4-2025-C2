@@ -36,3 +36,5 @@ export const BUTTON_CLASSES = {
     INCORRECT: 'btn-danger',
     USED: 'btn-secondary'
 } as const;
+
+export const AHORCADO_SCORES_TABLE = 'ahorcado_scores';

@@ -6,6 +6,7 @@ import { AuthService } from '../../../core/services/auth.service';
 import { AhorcadoGameService } from '../services/ahorcado.service';
 import { ALPHABET, BUTTON_CLASSES } from '../constants/ahorcado.constants';
 import { AlertService } from '../../../core/services/alert.service';
+import { AHORCADO_SCORES_TABLE } from '../../ahorcado/constants/ahorcado.constants';
 
 @Component({
   selector: 'app-ahorcado-game',
@@ -78,7 +79,7 @@ export class AhorcadoGame {
 
 
     const scoreData = {
-      user_id: usuario.id,
+      userId: usuario.id,
       time: currentState.tiempoTranscurrido,
       letters_chosen: currentState.letrasUsadas.length,
       won: currentState.gameStatus === 'won',
@@ -87,7 +88,7 @@ export class AhorcadoGame {
 
     try {
       const { data, error } = await this.supabaseService.sb
-        .from('ahorcado_score')
+        .from(AHORCADO_SCORES_TABLE)
         .insert(scoreData)
 
       if (error) {

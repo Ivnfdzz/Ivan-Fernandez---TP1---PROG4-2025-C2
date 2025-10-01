@@ -2,7 +2,7 @@ import { HttpClient } from '@angular/common/http';
 import { inject, Injectable, signal } from '@angular/core';
 import { Observable, Subscription } from 'rxjs';
 import { PreguntadosPregunta, PreguntadosScores } from '../models/preguntados.interface';
-import { PREGUNTADOS_CONFIG } from '../constants/preguntados.constants';
+import { PREGUNTADOS_CONFIG, PREGUNTADOS_SCORES_TABLE } from '../constants/preguntados.constants';
 import { SupabaseService } from '../../../core/services/supabase';
 
 @Injectable({
@@ -60,7 +60,7 @@ export class PreguntadosService {
 
     async guardarScore(scoreData: PreguntadosScores): Promise<boolean> {
         const { error } = await this.supabaseService.sb
-        .from('preguntados_scores')
+        .from(PREGUNTADOS_SCORES_TABLE)
         .insert(scoreData);
 
         if (error) {

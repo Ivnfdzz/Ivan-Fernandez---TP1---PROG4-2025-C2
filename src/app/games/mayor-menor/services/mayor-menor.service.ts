@@ -1,5 +1,5 @@
 import {inject, Injectable} from '@angular/core';
-import {BARAJA, MAYOR_MENOR_CONFIG} from '../constants/mayor-menor.constants'
+import {BARAJA, MAYOR_MENOR_CONFIG, MAYOR_MENOR_SCORES_TABLE} from '../constants/mayor-menor.constants'
 import {Carta, Partida} from '../models/mayor-menor.interface'
 import { SupabaseService } from '../../../core/services/supabase';
 
@@ -99,10 +99,9 @@ export class MayorMenorService {
             score: this.puntos,
             aciertos: this.aciertos,
             errores: this.errores,
-            cartasJugadas: this.cartasJugadas
         };
         const {error}: any = await this.supabaseService.sb
-        .from('mayor_menor_score')
+        .from(MAYOR_MENOR_SCORES_TABLE)
         .insert([partida]);
 
         return error == null;

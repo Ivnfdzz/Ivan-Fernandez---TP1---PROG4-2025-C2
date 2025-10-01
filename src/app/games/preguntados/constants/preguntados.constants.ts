@@ -49,3 +49,5 @@ export const PREGUNTADOS_BUTTON_CLASSES = {
     INCORRECT: 'btn-danger',
     SELECTED: 'btn-info'
 } as const;
+
+export const PREGUNTADOS_SCORES_TABLE = 'preguntados_scores';

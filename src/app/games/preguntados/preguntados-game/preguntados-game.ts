@@ -82,7 +82,7 @@ export class PreguntadosGame {
     const user = this.authService.infoUsuario();
     if (user) {
       await this.preguntadosService.guardarScore({
-        user_id: user.id,
+        userId: user.id,
         score: this.puntaje(),
         correct_answers: this.aciertos(),
         incorrect_answers: this.errores()

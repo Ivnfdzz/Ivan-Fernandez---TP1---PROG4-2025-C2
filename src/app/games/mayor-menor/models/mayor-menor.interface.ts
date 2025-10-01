@@ -10,5 +10,4 @@ export interface Partida{
     score: number;
     aciertos: number;
     errores: number;
-    cartasJugadas: Carta[];
 }

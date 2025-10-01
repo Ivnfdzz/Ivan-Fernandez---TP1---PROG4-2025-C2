@@ -9,3 +9,5 @@ export const SG_CONFIG = {
 };
 
 export const ARTISTAS = ['Laufey', 'Ysy A'];
+
+export const SONG_GUESSER_SCORE_TABLE = 'song_guesser_scores';

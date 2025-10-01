@@ -7,7 +7,7 @@ export interface PreguntadosPregunta {
 }
 
 export interface PreguntadosScores {
-    user_id: string;
+    userId: string;
     score: number;
     correct_answers: number;
     incorrect_answers: number;

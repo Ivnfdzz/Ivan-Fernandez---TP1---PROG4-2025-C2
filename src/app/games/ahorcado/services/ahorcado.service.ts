@@ -1,7 +1,7 @@
 import { Injectable, signal, inject } from '@angular/core';
 import { SupabaseService } from '../../../core/services/supabase';
-import { AhorcadoGameState, AhorcadoScore, AhorcadoStats } from '../models/ahorcado.interface';
-import { AHORCADO_CONFIG, PALABRAS_JUEGO } from '../constants/ahorcado.constants';
+import { AhorcadoGameState, AhorcadoScore } from '../models/ahorcado.interface';
+import { AHORCADO_CONFIG, PALABRAS_JUEGO, AHORCADO_SCORES_TABLE  } from '../constants/ahorcado.constants';
 
 @Injectable({
   providedIn: 'root'
@@ -126,7 +126,7 @@ async guardarScore(userId: string): Promise<boolean> {
   const state = this.gameState();
   
   const scoreData: AhorcadoScore = {
-    user_id: userId,
+    userId: userId,
     time: state.tiempoTranscurrido,
     letters_chosen: state.letrasUsadas.length,
     won: state.gameStatus === 'won',
@@ -136,7 +136,7 @@ async guardarScore(userId: string): Promise<boolean> {
   try {
     
     const { data, error } = await this.supabaseService.sb
-      .from('ahorcado_score')
+      .from(AHORCADO_SCORES_TABLE)
       .insert([scoreData])
       .select();
 
@@ -151,69 +151,6 @@ async guardarScore(userId: string): Promise<boolean> {
     return false;
   }
 }
-
-  async obtenerMejoresScores(limit = 10) {
-    try {
-      const { data, error } = await this.supabaseService.sb
-        .from('ahorcado_score')
-        .select(`
-          *,
-          usuarios!inner(nombre, apellido)
-        `)
-        .eq('won', true)
-        .order('score', { ascending: false })
-        .order('time', { ascending: true })
-        .limit(limit);
-
-      return error ? [] : data;
-    } catch (error) {
-      console.error('Error obteniendo scores:', error);
-      return [];
-    }
-  }
-
-  async obtenerEstadisticasUsuario(userId: string): Promise<AhorcadoStats | null> {
-    try {
-      const { data, error } = await this.supabaseService.sb
-        .from('ahorcado_score')
-        .select('*')
-        .eq('user_id', userId);
-
-      if (error || !data) return null;
-
-      const totalGames = data.length;
-      const wins = data.filter(game => game.won).length;
-      const losses = totalGames - wins;
-      const winRate = totalGames > 0 ? (wins / totalGames) * 100 : 0;
-      
-      const tiemposVictorias = data.filter(game => game.won).map(game => game.time);
-      const averageTime = tiemposVictorias.length > 0 
-        ? tiemposVictorias.reduce((a, b) => a + b, 0) / tiemposVictorias.length 
-        : 0;
-      const bestTime = tiemposVictorias.length > 0 ? Math.min(...tiemposVictorias) : 0;
-
-      // Estadísticas de puntuación
-      const scoresVictorias = data.filter(game => game.won && game.score).map(game => game.score);
-      const averageScore = scoresVictorias.length > 0 
-        ? scoresVictorias.reduce((a, b) => a + b, 0) / scoresVictorias.length 
-        : 0;
-      const highestScore = scoresVictorias.length > 0 ? Math.max(...scoresVictorias) : 0;
-
-      return {
-        totalGames,
-        wins,
-        losses,
-        averageTime: Math.round(averageTime),
-        bestTime,
-        winRate: Math.round(winRate * 100) / 100,
-        averageScore: Math.round(averageScore),
-        highestScore
-      };
-    } catch (error) {
-      console.error('Error obteniendo estadísticas:', error);
-      return null;
-    }
-  }
 
   resetGame(): void {
     this.gameState.set(this.getInitialState());

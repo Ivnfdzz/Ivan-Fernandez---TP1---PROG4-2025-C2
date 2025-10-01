@@ -2,7 +2,7 @@ import { Injectable, signal, inject } from '@angular/core';
 import { ItunesService } from './itunes.service';
 import { Track, SongGuesserScore } from '../models/song-guesser.interface';
 import { SupabaseService } from '../../../core/services/supabase';
-import { SG_CONFIG } from '../constants/song-guesser.constants';
+import { SG_CONFIG, SONG_GUESSER_SCORE_TABLE } from '../constants/song-guesser.constants';
 import { normalizer } from '../../../shared/utils/normalizer';
 
 @Injectable({
@@ -68,7 +68,7 @@ export class SongGuesserService {
 
   async saveScore(scoreData: SongGuesserScore): Promise<boolean> {
     const { error } = await this.supabaseService.sb
-      .from('song_guess_scores')
+      .from(SONG_GUESSER_SCORE_TABLE)
       .insert(scoreData);
     
     if (error) {
